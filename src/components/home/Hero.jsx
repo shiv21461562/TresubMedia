@@ -10,7 +10,7 @@ import ppLogo from "../../assets/logo/powerpax.avif";
 import cmLogo from "../../assets/logo/cm.png";
 import rmLogo from "../../assets/logo/rm.webp";
 import repaxLogo from "../../assets/logo/Repax.webp";
-import tresubLogo from "../../assets/logo/Tresub2.png";
+import tresubLogo from "../../assets/logo/tresub2.png";
 
 // ========== ORBIT LOGOS DATA ==========
 const orbitLogos = [
