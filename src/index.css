@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.5;
+  }
+
+  70% {
+    opacity: 0.2;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: ripple 2.4s linear infinite;
+}
+
+.animation-delay-300 {
+  animation-delay: 0.6s;
+}
+
+.animation-delay-600 {
+  animation-delay: 1.2s;
+}

@@ -1,0 +1,380 @@
+import { motion } from "framer-motion";
+
+function MediaBrands() {
+  const brands = [
+    {
+      shortName: "EM",
+      name: "Electrical Mirror",
+      industry: "Electrical & Power",
+      description:
+        "A media platform for the electrical and power industry, covering the businesses, technologies and people driving the sector.",
+    },
+    {
+      shortName: "RM",
+      name: "Renewable Mirror",
+      industry: "Renewable & Clean Energy",
+      description:
+        "A media platform for the renewable and clean energy industry, connecting stakeholders across the energy transition.",
+    },
+    {
+      shortName: "CM",
+      name: "Construction Mirror",
+      industry: "Construction & Infrastructure",
+      description:
+        "A media platform for the construction, equipment and infrastructure industry, serving contractors, developers and manufacturers.",
+    },
+  ];
+
+  return (
+    <section className="relative overflow-hidden bg-[#f8fafc] px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+
+        {/* ================= HEADER ================= */}
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 35,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.3,
+          }}
+          transition={{
+            duration: 0.7,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          {/* Label */}
+          <motion.span
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex rounded-full bg-red-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-red-600"
+          >
+            Our Media Brands
+          </motion.span>
+
+          {/* Heading */}
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#111827] sm:text-4xl">
+            Specialised Media For Every Industry
+          </h2>
+
+          {/* Description */}
+          <p className="mt-5 text-sm leading-7 text-gray-600 sm:text-base">
+            Our specialised media brands connect businesses,
+            professionals and industry leaders with relevant audiences
+            across key sectors.
+          </p>
+        </motion.div>
+
+        {/* ================= BRAND CARDS ================= */}
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {brands.map((brand, index) => {
+
+            // First = Left
+            // Second = Bottom
+            // Third = Right
+            const cardDirections = [
+              { x: -120, y: 0 },
+              { x: 0, y: 120 },
+              { x: 120, y: 0 },
+            ];
+
+            return (
+              <motion.div
+                key={brand.name}
+                initial={{
+                  opacity: 0,
+                  x: cardDirections[index].x,
+                  y: cardDirections[index].y,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.2,
+                }}
+                transition={{
+                  duration: 0.8,
+                  delay: index * 0.15,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{
+                  y: -10,
+                  scale: 1.02,
+                }}
+                className="
+                  group
+                  relative
+                  overflow-hidden
+                  rounded-3xl
+                  border
+                  border-gray-100
+                  bg-white
+                  p-8
+                  shadow-sm
+                  transition-all
+                  duration-300
+                  hover:border-red-500
+                  hover:shadow-xl
+                "
+              >
+
+                {/* ================= TOP RED LINE ================= */}
+                <div
+                  className="
+                    absolute
+                    left-0
+                    top-0
+                    h-1
+                    w-full
+                    bg-gradient-to-r
+                    from-red-500
+                    to-red-300
+                  "
+                />
+
+                {/* ================= TOP ================= */}
+                <div className="flex items-center justify-between">
+
+                  {/* Brand Short Name */}
+                  <motion.div
+                    whileHover={{
+                      scale: 1.08,
+                      rotate: 4,
+                    }}
+                    transition={{
+                      duration: 0.25,
+                    }}
+                    className="
+                      flex
+                      h-14
+                      w-14
+                      items-center
+                      justify-center
+                      rounded-2xl
+                      bg-[#07152f]
+                      text-sm
+                      font-bold
+                      text-white
+                    "
+                  >
+                    {brand.shortName}
+                  </motion.div>
+
+                  {/* Media Badge */}
+                  <motion.span
+                    whileHover={{
+                      scale: 1.05,
+                    }}
+                    className="
+                      rounded-full
+                      bg-red-50
+                      px-3
+                      py-1
+                      text-xs
+                      font-semibold
+                      text-red-600
+                    "
+                  >
+                    Media
+                  </motion.span>
+                </div>
+
+                {/* ================= TITLE ================= */}
+                <h3
+                  className="
+                    mt-7
+                    text-2xl
+                    font-extrabold
+                    text-[#111827]
+                  "
+                >
+                  {brand.name}
+                </h3>
+
+                {/* ================= INDUSTRY ================= */}
+                <p
+                  className="
+                    mt-2
+                    text-sm
+                    font-semibold
+                    text-red-600
+                  "
+                >
+                  {brand.industry}
+                </p>
+
+                {/* ================= DESCRIPTION ================= */}
+                <p
+                  className="
+                    mt-5
+                    text-sm
+                    leading-7
+                    text-gray-600
+                  "
+                >
+                  {brand.description}
+                </p>
+
+                {/* ================= EXPLORE ================= */}
+                <div
+                  className="
+                    mt-7
+                    flex
+                    items-center
+                    gap-2
+                    text-sm
+                    font-semibold
+                    text-[#111827]
+                  "
+                >
+                  Explore Brand
+
+                  <motion.span
+                    whileHover={{
+                      x: 6,
+                    }}
+                    transition={{
+                      duration: 0.25,
+                    }}
+                    className="inline-block"
+                  >
+                    →
+                  </motion.span>
+                </div>
+
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* ================= INDUSTRIES ================= */}
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 30,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.3,
+          }}
+          transition={{
+            duration: 0.7,
+            delay: 0.2,
+            ease: "easeOut",
+          }}
+          className="mt-12 flex flex-wrap justify-center gap-3"
+        >
+          <motion.span
+            whileHover={{
+              y: -3,
+              scale: 1.04,
+            }}
+            className="
+              rounded-full
+              border
+              border-gray-200
+              bg-gray-50
+              px-5
+              py-2
+              text-sm
+              text-gray-600
+              transition-colors
+              duration-300
+              hover:border-red-200
+              hover:text-red-600
+            "
+          >
+            Electrical
+          </motion.span>
+
+          <motion.span
+            whileHover={{
+              y: -3,
+              scale: 1.04,
+            }}
+            className="
+              rounded-full
+              border
+              border-gray-200
+              bg-gray-50
+              px-5
+              py-2
+              text-sm
+              text-gray-600
+              transition-colors
+              duration-300
+              hover:border-red-200
+              hover:text-red-600
+            "
+          >
+            Renewable Energy
+          </motion.span>
+
+          <motion.span
+            whileHover={{
+              y: -3,
+              scale: 1.04,
+            }}
+            className="
+              rounded-full
+              border
+              border-gray-200
+              bg-gray-50
+              px-5
+              py-2
+              text-sm
+              text-gray-600
+              transition-colors
+              duration-300
+              hover:border-red-200
+              hover:text-red-600
+            "
+          >
+            Construction
+          </motion.span>
+
+          <motion.span
+            whileHover={{
+              y: -3,
+              scale: 1.04,
+            }}
+            className="
+              rounded-full
+              border
+              border-gray-200
+              bg-gray-50
+              px-5
+              py-2
+              text-sm
+              text-gray-600
+              transition-colors
+              duration-300
+              hover:border-red-200
+              hover:text-red-600
+            "
+          >
+            Infrastructure
+          </motion.span>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+}
+
+export default MediaBrands;
