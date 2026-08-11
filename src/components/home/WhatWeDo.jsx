@@ -53,7 +53,7 @@ function WhatWeDo() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#f8fafc] px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
+    <section className="relative overflow-hidden bg-white px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-7xl">
 
         {/* ================= HEADER ================= */}
@@ -74,46 +74,44 @@ function WhatWeDo() {
             duration: 0.8,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="grid items-end gap-8 lg:grid-cols-2"
+          className="text-center"
         >
-          <div>
-            <motion.span
-              initial={{
-                opacity: 0,
-                scale: 0.9,
-              }}
-              whileInView={{
-                opacity: 1,
-                scale: 1,
-              }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                duration: 0.5,
-              }}
-              className="
-                inline-flex
-                rounded-full
-                bg-red-50
-                px-4
-                py-2
-                text-xs
-                font-semibold
-                uppercase
-                tracking-[0.14em]
-                text-red-600
-              "
-            >
-              What We Do
-            </motion.span>
+          <motion.span
+            initial={{
+              opacity: 0,
+              scale: 0.9,
+            }}
+            whileInView={{
+              opacity: 1,
+              scale: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.5,
+            }}
+            className="
+              inline-flex
+              rounded-full
+              bg-red-50
+              px-4
+              py-2
+              text-xs
+              font-semibold
+              uppercase
+              tracking-[0.14em]
+              text-red-600
+            "
+          >
+            What We Do
+          </motion.span>
 
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-5xl">
-              Helping Businesses Build Visibility & Relationships
-            </h2>
-          </div>
+          <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-3xl">
+            Helping Businesses Build Visibility & Relationships
+          </h2>
 
-          <p className="max-w-xl text-sm leading-7 text-gray-600 lg:ml-auto sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
             We help industry businesses build visibility and business
             relationships through media, digital platforms and
             business-focused events.
@@ -142,15 +140,10 @@ function WhatWeDo() {
                 delay: index * 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              whileHover={{
-                y: -8,
-                scale: 1.015,
-              }}
-              className="group relative"
+              className="group relative cursor-pointer"
             >
-
               {/* ================================================= */}
-              {/* ANIMATED RED BORDER */}
+              {/* ANIMATED BORDER */}
               {/* ================================================= */}
               <svg
                 className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible"
@@ -213,82 +206,79 @@ function WhatWeDo() {
                   group-hover:shadow-xl
                 "
               >
-                {/* Soft background glow */}
+                {/* ================================================= */}
+                {/* LEFT-TO-RIGHT DARK BACKGROUND ANIMATION */}
+                {/* ================================================= */}
                 <div
                   className="
-                    pointer-events-none
                     absolute
-                    -right-16
-                    -top-16
-                    h-32
-                    w-32
-                    rounded-full
-                    bg-red-500/5
-                    blur-3xl
-                    opacity-0
-                    transition-all
-                    duration-500
-                    group-hover:opacity-100
+                    inset-0
+                    z-0
+                    bg-gradient-to-r
+                    from-gray-900
+                    via-gray-800
+                    to-gray-900
+                    transition-transform
+                    duration-700
+                    ease-[cubic-bezier(0.65,0,0.35,1)]
+                    -translate-x-full
+                    group-hover:translate-x-0
                   "
                 />
 
-                <div className="relative z-10">
+                {/* White overlay that slides away */}
+                <div
+                  className="
+                    absolute
+                    inset-0
+                    z-0
+                    bg-white
+                    transition-transform
+                    duration-700
+                    ease-[cubic-bezier(0.65,0,0.35,1)]
+                    translate-x-0
+                    group-hover:translate-x-full
+                  "
+                />
 
-                  {/* ================= TOP ================= */}
-                  <div className="flex items-center justify-between">
-
-                    <motion.span
-                      whileHover={{
-                        scale: 1.08,
-                        rotate: 3,
-                      }}
-                      className="
-                        flex
-                        h-10
-                        w-10
-                        items-center
-                        justify-center
-                        rounded-xl
-                        bg-red-50
-                        text-xs
-                        font-bold
-                        text-red-600
-                        transition-all
-                        duration-300
-                        group-hover:bg-red-600
-                        group-hover:text-white
-                      "
-                    >
-                      {service.number}
-                    </motion.span>
-
-                    <motion.span
-                      whileHover={{
-                        x: 4,
-                        y: -4,
-                      }}
-                      className="
-                        text-lg
-                        text-gray-200
-                        transition-colors
-                        duration-300
-                        group-hover:text-red-500
-                      "
-                    >
-                      ↗
-                    </motion.span>
-                  </div>
+                {/* ================= CONTENT ================= */}
+                <div className="relative z-10 flex h-full flex-col items-center justify-center text-center">
+                  {/* ================= NUMBER ================= */}
+                  <motion.span
+                    whileHover={{
+                      scale: 1.08,
+                      rotate: 3,
+                    }}
+                    className="
+                      flex
+                      h-12
+                      w-12
+                      items-center
+                      justify-center
+                      rounded-xl
+                      bg-red-50
+                      text-xs
+                      font-bold
+                      text-red-600
+                      transition-all
+                      duration-300
+                      group-hover:bg-white/10
+                      group-hover:text-white
+                    "
+                  >
+                    {service.number}
+                  </motion.span>
 
                   {/* ================= TITLE ================= */}
                   <h3
                     className="
-                      mt-6
+                      mt-5
                       text-lg
                       font-bold
                       text-[#111827]
                       transition-colors
                       duration-300
-                      group-hover:text-red-600
+                      group-hover:text-white
                     "
                   >
                     {service.title}
@@ -301,6 +291,9 @@ function WhatWeDo() {
                       text-sm
                       leading-6
                       text-gray-600
+                      transition-colors
+                      duration-300
+                      group-hover:text-gray-300
                     "
                   >
                     {service.description}
@@ -321,10 +314,10 @@ function WhatWeDo() {
                       bg-red-500
                       transition-all
                       duration-300
+                      group-hover:bg-red-400
                       group-hover:w-14
                     "
                   />
-
                 </div>
               </div>
             </motion.div>

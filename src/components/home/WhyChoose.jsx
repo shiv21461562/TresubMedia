@@ -64,7 +64,7 @@ function WhyChoose() {
             WHY CHOOSE US
           </span>
 
-          <h2 className="mt-5 sm:mt-6 text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight px-2">
+          <h2 className="mt-5 sm:mt-6 text-2xl sm:text-4xl lg:text-4xl font-extrabold text-slate-900 leading-tight px-2">
             Why Millions Trust{" "}
             <span className="text-red-600">Tresub Media</span>
           </h2>

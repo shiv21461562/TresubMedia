@@ -11,6 +11,9 @@ import ContactPage from "./pages/Contact";
 import ScrollToTop from "./components/ScrollToTop";
 import WhatsAppButton from "./components/common/WhatsAppButton";
 import Events from "./pages/Events";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
+import BackToTop from "./components/common/BackToTop";
 
 function App() {
   return (
@@ -26,10 +29,13 @@ function App() {
         <Route path="/events" element={<Events />} />
 
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
       </Routes>
 
       <Footer />
       <WhatsAppButton />
+      <BackToTop />
     </BrowserRouter>
   );
 }

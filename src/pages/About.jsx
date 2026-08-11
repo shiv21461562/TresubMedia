@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 const features = [
   {
@@ -72,7 +73,7 @@ const fadeInUp = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -81,7 +82,7 @@ const fadeInLeft = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.7, ease: "easeOut" },
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -90,7 +91,7 @@ const fadeInRight = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.7, ease: "easeOut" },
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -113,6 +114,154 @@ const scaleIn = {
     transition: { duration: 0.5, ease: "easeOut" },
   },
 };
+
+// ================= FLIP CARD COMPONENT =================
+function FlipCard({ icon, title, channel, description, tag }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  return (
+    <motion.div
+      variants={fadeInUp}
+      className="h-[320px] perspective-1000 cursor-pointer"
+      onMouseEnter={() => setIsFlipped(true)}
+      onMouseLeave={() => setIsFlipped(false)}
+    >
+      <motion.div
+        className="relative w-full h-full transition-all duration-700 transform-style-3d"
+        animate={{ rotateY: isFlipped ? 180 : 0 }}
+        transition={{ 
+          duration: 0.7, 
+          ease: [0.34, 1.56, 0.64, 1],
+          type: "spring",
+          stiffness: 200,
+          damping: 20
+        }}
+      >
+        {/* ================= FRONT SIDE ================= */}
+        <div
+          className="
+            absolute
+            w-full
+            h-full
+            rounded-2xl
+            border
+            border-gray-200
+            bg-white
+            p-7
+            shadow-md
+            backface-hidden
+            overflow-hidden
+            hover:shadow-xl
+            transition-shadow
+            duration-300
+          "
+        >
+          <div className="flex items-center justify-between">
+            <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              {icon}
+            </div>
+
+            <span className="text-[10px] uppercase tracking-widest text-gray-400 font-semibold">
+              {channel}
+            </span>
+          </div>
+
+          <h3 className="mt-5 text-2xl font-bold text-gray-900">{title}</h3>
+
+          <p className="mt-3 text-sm text-gray-500 leading-6">
+            {description}
+          </p>
+
+          <div className="absolute bottom-7 left-7 right-7 flex items-center gap-2 text-sm font-semibold text-red-600">
+            {tag}
+            <ArrowRight
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </div>
+
+          {/* Decorative line */}
+          <div className="absolute bottom-16 left-7 right-7 h-px bg-gradient-to-r from-red-200 to-transparent opacity-50"></div>
+        </div>
+
+        {/* ================= BACK SIDE (Dark Background) ================= */}
+        <div
+          className="
+            absolute
+            w-full
+            h-full
+            rounded-2xl
+            bg-gradient-to-br
+            from-[#07111f]
+            via-[#0a1a2e]
+            to-[#07111f]
+            p-7
+            shadow-2xl
+            backface-hidden
+            rotate-y-180
+            overflow-hidden
+            border
+            border-red-500/20
+          "
+        >
+          {/* Animated background elements */}
+          <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-red-600/5 blur-3xl"></div>
+          <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-red-600/5 blur-3xl"></div>
+          
+          <div className="flex flex-col h-full items-center justify-center text-center relative z-10">
+            {/* Icon with glow */}
+            <div className="w-20 h-20 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5 relative">
+              <div className="absolute inset-0 rounded-full bg-red-500/20 blur-xl animate-pulse"></div>
+              <div className="relative z-10">{icon}</div>
+            </div>
+
+            <h3 className="text-2xl font-bold text-white mb-2">{title}</h3>
+
+            <div className="w-12 h-0.5 bg-red-500 mb-4"></div>
+
+            <p className="text-sm text-gray-300 leading-relaxed">
+              {description}
+            </p>
+
+            <motion.button
+              type="button"
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 10px 30px -10px rgba(239, 68, 68, 0.4)"
+              }}
+              whileTap={{ scale: 0.95 }}
+              className="
+                mt-6
+                rounded-full
+                bg-gradient-to-r
+                from-red-600
+                to-red-500
+                px-7
+                py-3
+                text-sm
+                font-semibold
+                text-white
+                transition-all
+                duration-300
+                hover:shadow-lg
+                hover:shadow-red-500/25
+                relative
+                overflow-hidden
+              "
+            >
+              <span className="relative z-10">Learn More →</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-red-700 to-red-600 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+            </motion.button>
+
+            <p className="mt-3 text-xs text-gray-500">
+              Flip to explore
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 function Hero() {
   const [heroRef, heroInView] = useInView({
@@ -197,7 +346,6 @@ function Hero() {
             </motion.div>
 
             {/* Right Image */}
-            {/* Right Image */}
             <motion.div
               initial={{ opacity: 0, x: 80 }}
               animate={{ opacity: 1, x: 0 }}
@@ -219,7 +367,7 @@ function Hero() {
         </div>
       </motion.section>
 
-      {/* WHAT WE DO SECTION */}
+      {/* WHAT WE DO SECTION - CENTERED WITH FLIP CARDS */}
       <motion.section
         initial="hidden"
         whileInView="visible"
@@ -228,118 +376,97 @@ function Hero() {
         className="relative py-20 bg-white overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          {/* Heading */}
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-600 text-[11px] font-semibold uppercase tracking-[0.2em]">
+          {/* Heading - Centered */}
+          <motion.div 
+            variants={fadeInUp}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <motion.span
+              variants={fadeInUp}
+              className="inline-flex items-center px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-600 text-[11px] font-semibold uppercase tracking-[0.2em]"
+            >
               What We Do
-            </span>
+            </motion.span>
 
-            <h2 className="mt-5 text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+            <motion.h2
+              variants={fadeInUp}
+              className="mt-5 text-3xl md:text-4xl font-bold text-gray-900 leading-tight"
+            >
               Building Visibility.
               <span className="text-red-600"> Creating Connections.</span>
-            </h2>
+            </motion.h2>
 
-            <p className="mt-5 text-base text-gray-600 leading-7 max-w-2xl">
+            <motion.p
+              variants={fadeInUp}
+              className="mt-5 text-base text-gray-600 leading-7 max-w-2xl mx-auto"
+            >
               We help industry businesses build visibility and business
               relationships through two complementary channels: media, which
               builds ongoing presence and credibility, and events, which create
               direct, in-person business engagement.
-            </p>
+            </motion.p>
 
-            <p className="mt-3 text-base text-gray-500 leading-7 max-w-2xl">
+            <motion.p
+              variants={fadeInUp}
+              className="mt-3 text-base text-gray-500 leading-7 max-w-2xl mx-auto"
+            >
               Both are designed around the specific needs of the electrical,
               renewable energy and construction industries.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
-          {/* Two Channels */}
-          <div className="mt-10 grid md:grid-cols-2 gap-5 max-w-5xl">
-            {/* Media Card */}
-            <motion.div
-              variants={fadeInUp}
-              whileHover={{ y: -4 }}
-              className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-lg hover:border-red-200 transition-all duration-300"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center">
-                  <Newspaper size={21} className="text-red-600" />
-                </div>
+          {/* Two Channels - Flip Cards */}
+          <motion.div 
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="mt-10 grid md:grid-cols-2 gap-6 max-w-5xl mx-auto"
+          >
+            {/* Media Flip Card */}
+            <FlipCard
+              icon={<Newspaper size={22} className="text-red-600" />}
+              title="Media"
+              channel="Channel 01"
+              description="Build an ongoing presence through credible, specialised media platforms that keep your brand visible and connected with the right industry audience."
+              tag="Ongoing Visibility"
+            />
 
-                <span className="text-[10px] uppercase tracking-widest text-gray-400">
-                  Channel 01
-                </span>
-              </div>
+            {/* Events Flip Card */}
+            <FlipCard
+              icon={<Globe2 size={22} className="text-red-600" />}
+              title="Events"
+              channel="Channel 02"
+              description="Create direct, in-person business engagement through industry-focused events built for networking, knowledge exchange and meaningful business relationships."
+              tag="Direct Engagement"
+            />
+          </motion.div>
 
-              <h3 className="mt-5 text-xl font-bold text-gray-900">Media</h3>
-
-              <p className="mt-3 text-sm text-gray-500 leading-6">
-                Build an ongoing presence through credible, specialised media
-                platforms that keep your brand visible and connected with the
-                right industry audience.
-              </p>
-
-              <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-red-600">
-                Ongoing Visibility
-                <ArrowRight
-                  size={15}
-                  className="group-hover:translate-x-1 transition-transform"
-                />
-              </div>
-            </motion.div>
-
-            {/* Events Card */}
-            <motion.div
-              variants={fadeInUp}
-              whileHover={{ y: -4 }}
-              className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-lg hover:border-red-200 transition-all duration-300"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center">
-                  <Globe2 size={21} className="text-red-600" />
-                </div>
-
-                <span className="text-[10px] uppercase tracking-widest text-gray-400">
-                  Channel 02
-                </span>
-              </div>
-
-              <h3 className="mt-5 text-xl font-bold text-gray-900">Events</h3>
-
-              <p className="mt-3 text-sm text-gray-500 leading-6">
-                Create direct, in-person business engagement through
-                industry-focused events built for networking, knowledge exchange
-                and meaningful business relationships.
-              </p>
-
-              <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-red-600">
-                Direct Engagement
-                <ArrowRight
-                  size={15}
-                  className="group-hover:translate-x-1 transition-transform"
-                />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Industries */}
-          <div className="mt-9 pt-6 border-t border-gray-100">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-gray-400 mb-4">
+          {/* Industries - Centered */}
+          <motion.div 
+            variants={fadeInUp}
+            className="mt-9 pt-6 border-t border-gray-100 max-w-5xl mx-auto"
+          >
+            <p className="text-[11px] uppercase tracking-[0.22em] text-gray-400 mb-4 text-center">
               Industries We Serve
             </p>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2.5 justify-center">
               {["Electrical", "Renewable Energy", "Construction"].map(
-                (industry) => (
-                  <span
+                (industry, index) => (
+                  <motion.span
                     key={industry}
-                    className="px-4 py-2 rounded-full border border-gray-200 bg-gray-50 text-xs font-medium text-gray-600"
+                    variants={fadeInUp}
+                    custom={index}
+                    whileHover={{ scale: 1.05 }}
+                    className="px-4 py-2 rounded-full border border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 hover:border-red-300 hover:bg-red-50 hover:text-red-600 transition-all duration-300 cursor-default"
                   >
                     {industry}
-                  </span>
+                  </motion.span>
                 ),
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </motion.section>
 
@@ -491,7 +618,7 @@ function Hero() {
         </div>
       </motion.section>
 
-   {/* Ecosystem / Vision / Mission / Values Section */}
+      {/* Ecosystem / Vision / Mission / Values Section */}
       <motion.section
         ref={ecosystemRef}
         initial="hidden"
@@ -520,7 +647,8 @@ function Hero() {
             {/* Ecosystem */}
             <motion.div
               variants={fadeInUp}
-              className="group relative overflow-hidden rounded-3xl border border-gray-100 bg-gray-50/60 p-8 transition-colors duration-500"
+              whileHover={{ y: -8 }}
+              className="group relative overflow-hidden rounded-3xl border border-gray-100 bg-gray-50/60 p-8 transition-all duration-500 hover:shadow-2xl"
             >
               <span className="absolute inset-0 bg-[#07111f] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
 
@@ -551,7 +679,8 @@ function Hero() {
             {/* Vision */}
             <motion.div
               variants={fadeInUp}
-              className="group relative overflow-hidden rounded-3xl border border-gray-100 bg-gray-50/60 p-8 transition-colors duration-500"
+              whileHover={{ y: -8 }}
+              className="group relative overflow-hidden rounded-3xl border border-gray-100 bg-gray-50/60 p-8 transition-all duration-500 hover:shadow-2xl"
             >
               <span className="absolute inset-0 bg-[#07111f] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
 
@@ -573,7 +702,8 @@ function Hero() {
             {/* Mission */}
             <motion.div
               variants={fadeInUp}
-              className="group relative overflow-hidden rounded-3xl border border-gray-100 bg-gray-50/60 p-8 transition-colors duration-500"
+              whileHover={{ y: -8 }}
+              className="group relative overflow-hidden rounded-3xl border border-gray-100 bg-gray-50/60 p-8 transition-all duration-500 hover:shadow-2xl"
             >
               <span className="absolute inset-0 bg-[#07111f] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
 
@@ -599,12 +729,19 @@ function Hero() {
             {/* Core Values */}
             <motion.div
               variants={fadeInUp}
-              className="rounded-3xl border border-gray-100 p-8"
+              whileHover={{ y: -4 }}
+              className="rounded-3xl border border-gray-100 p-8 transition-all duration-300 hover:shadow-xl"
             >
               <h3 className="text-xl font-bold text-gray-900">Core Values</h3>
               <div className="mt-6 space-y-5">
                 {coreValues.map((value, index) => (
-                  <div key={index} className="flex gap-3">
+                  <motion.div 
+                    key={index} 
+                    className="flex gap-3"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
                     <CheckCircle2
                       size={18}
                       className="text-red-600 shrink-0 mt-0.5"
@@ -615,7 +752,7 @@ function Hero() {
                       </span>{" "}
                       — {value.text}
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
@@ -623,7 +760,8 @@ function Hero() {
             {/* Why Tresub Media */}
             <motion.div
               variants={fadeInUp}
-              className="rounded-3xl bg-[#07111f] p-8"
+              whileHover={{ y: -4 }}
+              className="rounded-3xl bg-[#07111f] p-8 transition-all duration-300 hover:shadow-2xl"
             >
               <div className="flex items-center gap-2">
                 <Sparkles size={18} className="text-red-500" />
@@ -633,13 +771,19 @@ function Hero() {
               </div>
               <div className="mt-6 space-y-5">
                 {whyTresub.map((point, index) => (
-                  <div key={index} className="flex gap-3">
+                  <motion.div 
+                    key={index} 
+                    className="flex gap-3"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
                     <CheckCircle2
                       size={18}
                       className="text-red-500 shrink-0 mt-0.5"
                     />
                     <p className="text-sm text-gray-300 leading-6">{point}</p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
@@ -648,32 +792,62 @@ function Hero() {
       </motion.section>
 
       {/* CTA Section */}
-      <section className="relative overflow-hidden bg-[#07111f] py-24">
+      <motion.section 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="relative overflow-hidden bg-[#07111f] py-24"
+      >
         <div className="relative max-w-5xl mx-auto px-6 text-center">
-          <span className="inline-flex px-4 py-2 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-sm font-semibold">
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="inline-flex px-4 py-2 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-sm font-semibold"
+          >
             Join Our Community
-          </span>
+          </motion.span>
 
-          <h2 className="mt-6 text-4xl md:text-5xl font-bold text-white">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="mt-6 text-4xl md:text-5xl font-bold text-white"
+          >
             Stay Updated With
             <span className="text-red-500"> Trusted News</span>
-          </h2>
+          </motion.h2>
 
-          <p className="mt-6 text-gray-300 max-w-2xl mx-auto leading-8">
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4 }}
+            className="mt-6 text-gray-300 max-w-2xl mx-auto leading-8"
+          >
             Get breaking news, renewable energy insights, business trends and
             exclusive industry updates delivered with speed and accuracy.
-          </p>
+          </motion.p>
 
-          <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+            className="mt-10 flex flex-col sm:flex-row justify-center gap-4"
+          >
             <Link
               to="/contact"
-              className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition"
+              className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-500/25"
             >
               Contact Us
             </Link>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     </>
   );
 }

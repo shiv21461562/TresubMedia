@@ -83,7 +83,7 @@ function Ecosystem() {
           </div>
 
           {/* Heading */}
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-4xl">
             One Connected{" "}
             <span className="text-red-600">
               Business Ecosystem

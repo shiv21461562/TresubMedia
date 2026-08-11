@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Globe, Send } from "lucide-react";
 import {
   FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
   FaTwitter,
 } from "react-icons/fa";
-import contactPage from "../assets/contactPage.png";
 import contactSide from "../assets/contactPage.png"; // Girl image
-import contactBG from "../assets/contactPage2.png";
+import contactBG from "../assets/contact2.png";
 
 /**
  * Reveals an element with a fade + slide-up when it scrolls into view.
@@ -100,47 +99,205 @@ function Contact() {
     },
   ];
 
+  // Quick-glance strip shown inside the hero
+  const heroQuickInfo = [
+    {
+      Icon: Phone,
+      title: "Phone",
+      lines: ["+91 98765 43210"],
+    },
+    {
+      Icon: Mail,
+      title: "Email",
+      lines: ["info@tresubmedia.com"],
+    },
+  ];
+
   return (
     <div className="bg-white overflow-x-hidden">
-      {/* Hero Section - Responsive */}
-      <section className="relative overflow-hidden min-h-[420px] h-[70vh] sm:h-[560px] md:h-[650px] lg:h-[750px] xl:h-screen xl:min-h-[750px] xl:max-h-[900px]">
-        {/* Background Image - Full display, no crop */}
-        <div className="absolute inset-0 bg-gray-100">
-          <img
-            src={contactBG}
-            alt="Background"
-            className="w-full h-auto object-contain"
-          />
+
+
+
+      {/* ========== HERO SECTION ========== */}
+    {/* ========== HERO SECTION ========== */}
+<section className="relative overflow-hidden min-h-[560px] h-[70vh] sm:h-[640px] md:h-[700px] lg:h-[750px] xl:h-screen xl:min-h-[750px] xl:max-h-[900px]">
+
+  {/* Background Image */}
+  <div className="absolute inset-0">
+    <img
+      src={contactBG}
+      alt="Tresub Media background"
+      className={`w-full h-full object-cover transition-all duration-1000 ease-out
+        ${mounted ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
+    />
+  </div>
+
+  {/* Language selector */}
+  <div
+    className={`absolute top-4 right-4 sm:top-6 sm:right-6 lg:top-8 lg:right-10 z-20
+      inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+      bg-white/80 backdrop-blur-sm border border-[#14263D]/10
+      text-[#14263D] text-xs sm:text-sm font-semibold
+      transition-all duration-700 ease-out
+      ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3"}`}
+  >
+    ENG
+  </div>
+
+  {/* Hero Content */}
+  <div className="relative z-10 h-full">
+    <div className="h-full flex items-center px-4 xs:px-6 sm:px-8 lg:px-12 xl:px-16">
+
+      <div className="w-full max-w-4xl">
+
+        {/* Small Label */}
+        <div
+          className={`inline-flex items-center gap-2 mb-4 sm:mb-5
+            transition-all duration-700 ease-out
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"}`}
+        >
+          <span className="w-8 sm:w-10 h-[2px] bg-red-600"></span>
+
+          <span className="text-[10px] sm:text-xs font-bold uppercase
+            tracking-[0.2em] text-[#14263D]">
+            Let's Connect
+          </span>
         </div>
 
-        {/* Content - Bottom left aligned */}
-        <div className="absolute bottom-8 sm:bottom-12 lg:bottom-16 left-0 z-10 w-full px-4 sm:px-6 lg:px-8">
-          <div className="max-w-[280px] xs:max-w-sm sm:max-w-xl lg:max-w-2xl text-left">
-            <div
-              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-red-50 border border-red-200 text-red-600 text-[11px] sm:text-sm
-          transition-all duration-700 ease-out
-          ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3"}`}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-              We're Here to Help
-            </div>
+        {/* Heading */}
+        <h1
+          className={`text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl
+            font-bold tracking-tight text-[#14263D] leading-[0.95]
+            transition-all duration-700 ease-out
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"}`}
+        >
+          GET IN <span className="text-red-600">TOUCH</span>
+        </h1>
 
-            <p
-              className={`mt-2 sm:mt-4 text-xs xs:text-sm sm:text-base md:text-lg text-gray-600 max-w-xl leading-relaxed sm:leading-8
-          transition-all duration-700 ease-out delay-300
-          ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-            >
-              Let's Start a Conversation
+        {/* Tagline */}
+        <p
+          className={`mt-4 sm:mt-5 text-sm sm:text-base md:text-lg lg:text-xl
+            text-[#14263D]/80 max-w-xl leading-relaxed
+            transition-all duration-700 ease-out delay-150
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+        >
+          Have a question, idea, or business opportunity?
+          We'd love to hear from you and explore how we can work together.
+        </p>
+
+        {/* Contact Information */}
+        <div
+          className={`mt-6 sm:mt-8 lg:mt-9
+            transition-all duration-700 ease-out delay-300
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 sm:gap-x-4 lg:gap-x-6 max-w-3xl">
+
+            {heroQuickInfo.map(({ Icon, title, lines }) => (
+              <div key={title} className="min-w-0">
+
+                <Icon
+                  className="text-red-600 w-5 h-5 sm:w-6 sm:h-6"
+                  strokeWidth={1.8}
+                />
+
+                <p className="mt-1.5 text-[9px] sm:text-[10px]
+                  font-bold uppercase tracking-[0.12em] text-[#14263D]">
+                  {title}
+                </p>
+
+                {lines.map((line) => (
+                  <p
+                    key={line}
+                    className="text-[11px] sm:text-xs md:text-sm
+                      font-medium mt-1 text-[#14263D] whitespace-nowrap"
+                  >
+                    {line}
+                  </p>
+                ))}
+
+              </div>
+            ))}
+
+          </div>
+        </div>
+
+        {/* CTA Buttons */}
+        <div
+          className={`mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4
+            transition-all duration-700 ease-out delay-500
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+        >
+
+          <a
+            href="#contact-form"
+            className="inline-flex items-center justify-center
+              bg-red-600 hover:bg-red-700 text-white
+              px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg
+              text-xs sm:text-sm font-semibold
+              transition-all duration-300 hover:scale-105
+              shadow-lg shadow-red-200"
+          >
+            Send an Enquiry
+          </a>
+
+          <a
+            href="tel:+911205162126"
+            className="inline-flex items-center justify-center
+              bg-white/80 hover:bg-white backdrop-blur-sm
+              border border-[#14263D]/15 text-[#14263D]
+              px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg
+              text-xs sm:text-sm font-semibold
+              transition-all duration-300 hover:scale-105"
+          >
+            Call Us
+          </a>
+
+        </div>
+
+        {/* Bottom Trust Text */}
+        <div
+          className={`mt-7 sm:mt-10 flex items-center gap-3
+            transition-all duration-700 ease-out delay-700
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`}
+        >
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full
+            bg-red-100 flex items-center justify-center">
+            <Mail className="w-4 h-4 text-red-600" />
+          </div>
+
+          <div>
+            <p className="text-[10px] sm:text-xs font-semibold text-[#14263D]">
+              We usually respond within 24 hours
+            </p>
+
+            <p className="text-[9px] sm:text-[10px] text-[#14263D]/60 mt-0.5">
+              Your message is important to us.
             </p>
           </div>
         </div>
-      </section>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
 
       {/* Contact Form - Responsive */}
-      <section className="py-10 sm:py-16 md:py-20 lg:py-24">
+      <section
+  id="contact-form"
+  className="py-10 sm:py-16 md:py-20 lg:py-24"
+>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-6 sm:gap-12 lg:gap-16 items-start">
-            {/* Left Side - Image & Social */}
+            {/* Left Side - Image */}
             <div
               ref={imgRef}
               className={`space-y-6 sm:space-y-8 order-2 lg:order-1
@@ -161,172 +318,366 @@ function Contact() {
                 ref={formHeadRef}
                 className={`${revealBase} ${formHeadIn ? revealShown : revealHidden}`}
               >
-                <h2 className="text-xl xs:text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-4 text-gray-800 text-center sm:text-left">
+                <h2 className="text-xl xs:text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-4 text-[#14263D] text-center sm:text-left">
                   Send us a <span className="text-red-600">Message</span>
                 </h2>
-                <p className="text-gray-600 mb-5 sm:mb-8 md:mb-10 text-xs xs:text-sm sm:text-base md:text-lg text-center sm:text-left">
+                <p className="text-[#14263D]/70 mb-5 sm:mb-8 md:mb-10 text-xs xs:text-sm sm:text-base md:text-lg text-center sm:text-left">
                   Fill out the form below and our team will get back to you as
                   soon as possible.
                 </p>
               </div>
 
-          <form className="w-full max-w-2xl mx-auto space-y-4">
+              <form className="w-full max-w-2xl mx-auto space-y-4">
+                {/* Company */}
+                <input
+                  type="text"
+                  placeholder="Company"
+                  className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                />
 
-  {/* Company */}
-  <input
-    type="text"
-    placeholder="Company"
-    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
-  />
+                {/* Designation */}
+                <input
+                  type="text"
+                  placeholder="Designation"
+                  className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                />
 
-  {/* Designation */}
-  <input
-    type="text"
-    placeholder="Designation"
-    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
-  />
+                {/* Email */}
+                <input
+                  type="email"
+                  placeholder="Email"
+                  className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                />
 
-  {/* Email */}
-  <input
-    type="email"
-    placeholder="Email"
-    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
-  />
+                {/* Phone */}
+                <input
+                  type="tel"
+                  placeholder="Phone"
+                  className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                />
 
-  {/* Phone */}
-  <input
-    type="tel"
-    placeholder="Phone"
-    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
-  />
-
-  {/* Enquiry Type */}
-  <select
-    defaultValue=""
-    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-600 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
-  >
-    <option value="" disabled>
-      Enquiry Type
-    </option>
-    <option value="general">General Enquiries</option>
-    <option value="media">Media & Advertising</option>
-    <option value="partnerships">Event Partnerships</option>
-    <option value="exhibitions">Exhibitions</option>
-    <option value="sponsorship">Sponsorship</option>
-    <option value="business">General Business Enquiries</option>
-  </select>
-
-  {/* Message */}
-  <textarea
-    rows={4}
-    placeholder="Message"
-    className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white resize-none"
-  ></textarea>
-
-  {/* Submit Button */}
-  <button
-    type="submit"
-    className="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-lg font-semibold text-sm transition-all duration-300 shadow-md shadow-red-100 active:scale-95"
-  >
-    <Send size={18} />
-    Send Message
-  </button>
-
-</form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Office Location */}
-      <section className="py-12 sm:py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Heading */}
-          <div
-            ref={officeHeadRef}
-            className={`text-center mb-8 sm:mb-14 ${revealBase} ${
-              officeHeadIn ? revealShown : revealHidden
-            }`}
-          >
-            <span className="inline-block px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-red-100 text-red-600 text-xs sm:text-sm font-semibold">
-              Our Office
-            </span>
-
-            <h2 className="mt-3 sm:mt-4 text-2xl xs:text-3xl sm:text-4xl font-bold text-gray-900">
-              Visit <span className="text-red-600">Tresub Media</span>
-            </h2>
-
-            <p className="mt-3 sm:mt-4 text-gray-600 text-sm sm:text-base max-w-2xl mx-auto px-2">
-              We'd love to meet you. Visit our office or get directions using
-              Google Maps.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-5 gap-6 sm:gap-10">
-            {/* Left Side */}
-            <div
-              ref={infoCardRef}
-              className={`lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-lg border border-gray-100 transition-shadow duration-500 hover:shadow-2xl
-                ${revealBase} ${infoCardIn ? revealShown : "opacity-0 -translate-x-10"}`}
-            >
-              <div className="space-y-5 sm:space-y-8">
-                {contactDetails.map(({ Icon, title, body }, i) => (
-                  <div
-                    key={title}
-                    className={`flex gap-3.5 sm:gap-5 ${revealBase} ${
-                      infoCardIn ? revealShown : revealHidden
-                    }`}
-                    style={{
-                      transitionDelay: infoCardIn
-                        ? `${150 + i * 120}ms`
-                        : "0ms",
-                    }}
-                  >
-                    <div className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-xl sm:rounded-2xl bg-red-100 flex items-center justify-center transition-transform duration-300 hover:scale-110 hover:rotate-6">
-                      <Icon className="text-red-600 w-4 h-4 sm:w-5 sm:h-5" />
-                    </div>
-
-                    <div>
-                      <h3 className="font-bold text-base sm:text-xl text-gray-900">
-                        {title}
-                      </h3>
-                      {body}
-                    </div>
-                  </div>
-                ))}
-
-                <a
-                  href="https://maps.google.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`inline-flex items-center justify-center w-full bg-red-600 hover:bg-red-700 text-white py-3 sm:py-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:scale-[1.02] active:scale-95
-                    ${revealBase} ${infoCardIn ? revealShown : revealHidden}`}
-                  style={{ transitionDelay: infoCardIn ? "530ms" : "0ms" }}
+                {/* Enquiry Type */}
+                <select
+                  defaultValue=""
+                  className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-600 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
                 >
-                  Get Directions
-                </a>
-              </div>
-            </div>
+                  <option value="" disabled>
+                    Enquiry Type
+                  </option>
+                  <option value="general">General Enquiries</option>
+                  <option value="media">Media & Advertising</option>
+                  <option value="partnerships">Event Partnerships</option>
+                  <option value="exhibitions">Exhibitions</option>
+                  <option value="sponsorship">Sponsorship</option>
+                  <option value="business">General Business Enquiries</option>
+                </select>
 
-            {/* Google Map */}
-            <div
-              ref={mapRef}
-              className={`lg:col-span-3 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-gray-100 transition-shadow duration-500 hover:shadow-2xl relative w-full h-[260px] xs:h-[320px] sm:h-[420px] md:h-[480px] lg:h-[550px]
-                ${revealBase} delay-150 ${mapIn ? revealShown : "opacity-0 translate-x-10"}`}
-            >
-              <iframe
-                title="Tresub Media Location"
-                src="https://www.google.com/maps?q=Gaur+City+Mall+Greater+Noida&output=embed"
-                className="absolute inset-0 w-full h-full"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
+                {/* Message */}
+                <textarea
+                  rows={4}
+                  placeholder="Message"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white resize-none"
+                ></textarea>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  className="w-full xs:w-auto inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-lg font-semibold text-sm transition-all duration-300 shadow-md shadow-red-100 active:scale-95"
+                >
+                  <Send size={18} />
+                  Send Message
+                </button>
+              </form>
             </div>
           </div>
         </div>
       </section>
+
+{/* ========== OFFICE LOCATION ========== */}
+<section className="py-14 sm:py-18 lg:py-20 bg-white relative overflow-hidden">
+
+  {/* Decorative Background */}
+  <div className="absolute top-0 left-0 w-32 h-32 opacity-40 pointer-events-none">
+    <div className="grid grid-cols-6 gap-2">
+      {Array.from({ length: 36 }).map((_, i) => (
+        <span
+          key={i}
+          className="w-1 h-1 rounded-full bg-red-300"
+        />
+      ))}
+    </div>
+  </div>
+
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    {/* ================= HEADING ================= */}
+    <div
+      ref={officeHeadRef}
+      className={`text-center max-w-4xl mx-auto mb-9 sm:mb-12
+        ${revealBase} ${
+          officeHeadIn ? revealShown : revealHidden
+        }`}
+    >
+
+      {/* Small Label */}
+      <div className="flex items-center justify-center gap-4 mb-3">
+        <span className="hidden sm:block w-10 h-[2px] bg-red-600" />
+
+        <span className="text-[10px] sm:text-xs font-bold
+          uppercase tracking-[0.2em] text-red-600">
+          Get In Touch
+        </span>
+
+        <span className="hidden sm:block w-10 h-[2px] bg-red-600" />
+      </div>
+
+      {/* Main Heading */}
+      <h2 className="text-4xl sm:text-5xl md:text-5xl
+        font-extrabold tracking-tight text-[#14263D] leading-none">
+        Our <span className="text-red-600">Location</span>
+      </h2>
+
+      {/* Subtitle */}
+      <p className="mt-3 text-xs sm:text-sm md:text-base
+        text-gray-500 leading-6 max-w-2xl mx-auto">
+        Find us at our office or reach out to our team directly.
+      </p>
+
+      <div className="w-12 h-[2px] bg-red-600 mx-auto mt-4" />
+    </div>
+
+
+    {/* ================= CONTENT ================= */}
+    <div className="grid lg:grid-cols-5 gap-5 sm:gap-7 lg:gap-8 items-stretch">
+
+      {/* ================= LEFT CARD ================= */}
+      <div
+        ref={infoCardRef}
+        className={`lg:col-span-2
+          bg-white
+          rounded-2xl sm:rounded-3xl
+          border border-gray-100
+          shadow-[0_8px_35px_rgba(20,38,61,0.08)]
+          p-5 sm:p-7 lg:p-8
+          flex flex-col
+          ${revealBase} ${
+            infoCardIn
+              ? revealShown
+              : "opacity-0 -translate-x-10"
+          }`}
+      >
+
+        {/* Address */}
+        <div
+          className={`flex gap-4
+            ${revealBase} ${
+              infoCardIn ? revealShown : revealHidden
+            }`}
+          style={{
+            transitionDelay: infoCardIn ? "150ms" : "0ms",
+          }}
+        >
+
+          {/* Icon */}
+          <div className="w-12 h-12 shrink-0 rounded-xl
+            bg-red-50 border border-red-100
+            flex items-center justify-center">
+            <MapPin className="w-5 h-5 text-red-600" />
+          </div>
+
+          {/* Content */}
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-base font-bold text-[#14263D]">
+              Office Address
+            </h3>
+
+            <div className="mt-2 text-xs sm:text-sm
+              text-gray-500 leading-6">
+              Tresub Media Pvt. Ltd.
+              <br />
+              Gaur City Mall, 14th Floor Office No. 14130,
+              <br />
+              Sector-4, Greater Noida,
+              <br />
+              Uttar Pradesh - 201301
+            </div>
+          </div>
+
+        </div>
+
+
+        {/* Divider */}
+        <div className="h-px bg-gray-100 my-6" />
+
+
+        {/* Phone */}
+        <div
+          className={`flex gap-4
+            ${revealBase} ${
+              infoCardIn ? revealShown : revealHidden
+            }`}
+          style={{
+            transitionDelay: infoCardIn ? "270ms" : "0ms",
+          }}
+        >
+
+          <div className="w-12 h-12 shrink-0 rounded-xl
+            bg-red-50 border border-red-100
+            flex items-center justify-center">
+            <Phone className="w-5 h-5 text-red-600" />
+          </div>
+
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-[#14263D]">
+              Phone
+            </h3>
+
+            <a
+              href="tel:+911205162126"
+              className="inline-block mt-2 text-xs sm:text-sm
+                text-red-600 hover:text-red-700 transition-colors"
+            >
+              +91-120-5162126
+            </a>
+          </div>
+
+        </div>
+
+
+        {/* Divider */}
+        <div className="h-px bg-gray-100 my-6" />
+
+
+        {/* Email */}
+        <div
+          className={`flex gap-4
+            ${revealBase} ${
+              infoCardIn ? revealShown : revealHidden
+            }`}
+          style={{
+            transitionDelay: infoCardIn ? "390ms" : "0ms",
+          }}
+        >
+
+          <div className="w-12 h-12 shrink-0 rounded-xl
+            bg-red-50 border border-red-100
+            flex items-center justify-center">
+            <Mail className="w-5 h-5 text-red-600" />
+          </div>
+
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-base font-bold text-[#14263D]">
+              Email
+            </h3>
+
+            <a
+              href="mailto:info@tresubmedia.com"
+              className="inline-block mt-2 text-xs sm:text-sm
+                text-red-600 hover:text-red-700
+                transition-colors break-all"
+            >
+              info@tresubmedia.com
+            </a>
+          </div>
+
+        </div>
+
+
+        {/* Get Directions */}
+        <a
+          href="https://www.google.com/maps?q=Gaur+City+Mall+Greater+Noida"
+          target="_blank"
+          rel="noreferrer"
+          className={`mt-7
+            w-full
+            inline-flex items-center justify-center gap-2
+            bg-red-600 hover:bg-red-700
+            text-white
+            py-3.5
+            rounded-xl
+            text-sm font-semibold
+            shadow-lg shadow-red-100
+            transition-all duration-300
+            hover:-translate-y-0.5
+            active:scale-[0.98]
+            ${revealBase} ${
+              infoCardIn ? revealShown : revealHidden
+            }`}
+          style={{
+            transitionDelay: infoCardIn ? "530ms" : "0ms",
+          }}
+        >
+          <MapPin className="w-4 h-4" />
+          Get Directions
+        </a>
+
+      </div>
+
+
+      {/* ================= GOOGLE MAP ================= */}
+      <div
+        ref={mapRef}
+        className={`lg:col-span-3
+          relative
+          min-h-[350px]
+          sm:min-h-[420px]
+          lg:min-h-[560px]
+          rounded-2xl sm:rounded-3xl
+          overflow-hidden
+          border border-gray-100
+          shadow-[0_8px_35px_rgba(20,38,61,0.08)]
+          ${revealBase} delay-150 ${
+            mapIn
+              ? revealShown
+              : "opacity-0 translate-x-10"
+          }`}
+      >
+
+        <iframe
+          title="Tresub Media Location"
+          src="https://www.google.com/maps?q=Gaur+City+Mall+Greater+Noida&output=embed"
+          className="absolute inset-0 w-full h-full"
+          style={{ border: 0 }}
+          allowFullScreen=""
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+
+        {/* Map Label */}
+        <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6
+          bg-white/95 backdrop-blur-md
+          rounded-xl
+          px-4 py-3
+          shadow-lg
+          border border-gray-100">
+
+          <div className="flex items-center gap-3">
+
+            <div className="w-9 h-9 rounded-lg
+              bg-red-50
+              flex items-center justify-center">
+              <MapPin className="w-4 h-4 text-red-600" />
+            </div>
+
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-[#14263D]">
+                Tresub Media Pvt. Ltd.
+              </p>
+
+              <p className="text-[10px] sm:text-xs text-gray-500 mt-0.5">
+                Greater Noida, Uttar Pradesh
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
     </div>
   );
 }

@@ -241,6 +241,7 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
       {popup &&
         createPortal(
           <div
+            key={popup.item.id}
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
             style={{
@@ -258,29 +259,33 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
                 bg-gradient-to-b from-[#0c0c0c]/98 to-[#050505]/98
                 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.6)]
                 ring-1 ring-[#B8860B]/20
-                p-4 animate-[popup-in_0.18s_ease-out]
-                relative
+                p-4 relative
               "
+              style={{
+                transformOrigin:
+                  popup.placement === "top" ? "bottom center" : "top center",
+                animation: "popup-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+              }}
             >
-            <div className="w-10 h-1 rounded-full bg-red-600 mb-3" />
+              <div className="w-10 h-1 rounded-full bg-red-600 mb-3" />
 
-            <h3 className="text-white font-bold text-base leading-snug">
-              {popup.item.title}
-            </h3>
+              <h3 className="text-white font-bold text-base leading-snug">
+                {popup.item.title}
+              </h3>
 
-            <p className="mt-2 text-gray-300 text-xs leading-relaxed">
-              {popup.item.description}
-            </p>
+              <p className="mt-2 text-gray-300 text-xs leading-relaxed">
+                {popup.item.description}
+              </p>
 
-            <a
-              href={popup.item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 flex items-center gap-1.5 text-red-500 hover:text-red-400 text-xs font-semibold w-fit"
-            >
-              Explore Platform
-              <ArrowRight size={14} />
-            </a>
+              <a
+                href={popup.item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex items-center gap-1.5 text-red-500 hover:text-red-400 text-xs font-semibold w-fit"
+              >
+                Explore Platform
+                <ArrowRight size={14} />
+              </a>
 
               {/* Arrow points at the badge; flips depending on placement */}
               <div
@@ -306,8 +311,14 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
           100% { transform: rotate(-360deg); }
         }
         @keyframes popup-in {
-          from { opacity: 0; transform: scale(0.95) translateY(4px); }
-          to { opacity: 1; transform: scale(1) translateY(0); }
+          0% {
+            opacity: 0;
+            transform: scale(0.92);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
         }
       `}</style>
     </div>
@@ -411,20 +422,7 @@ function Hero() {
               connections.
             </p>
 
-            <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-6 text-white text-xs sm:text-sm">
-              <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-                24/7 Updates
-              </span>
-              <span className="text-white/40">|</span>
-              <span>
-                <span className="text-white font-semibold">10K+</span> Stories
-              </span>
-              <span className="text-white/40">|</span>
-              <span>
-                <span className="text-white font-semibold">99%</span> Accuracy
-              </span>
-            </div>
+          
 
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-4">
               <button className="w-[260px] sm:w-auto flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-5 sm:px-6 py-3 text-sm sm:text-base rounded-full transition-all duration-200 shadow-lg shadow-red-600/30 hover:shadow-red-600/50 sm:hover:scale-105">

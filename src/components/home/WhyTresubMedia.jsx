@@ -24,9 +24,7 @@ function WhyTresubMedia() {
           }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-flex rounded-full bg-red-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-red-600">
-            Why Tresub Media
-          </span>
+        
 
           <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#111827] sm:text-4xl lg:text-5xl">
             Why <span className="text-red-600">Tresub Media</span>
@@ -63,51 +61,66 @@ function WhyTresubMedia() {
               whileHover={{
                 x: 6,
               }}
-              className="
-                group
-                flex
-                items-start
-                gap-4
-                rounded-2xl
-                border
-                border-gray-100
-                bg-[#f8fafc]
-                p-5
-                transition-all
-                duration-300
-                hover:border-red-200
-                hover:bg-white
-                hover:shadow-md
-                sm:p-6
-              "
+              className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-[#f8fafc] p-5 transition-all duration-300 hover:border-red-200 hover:bg-white hover:shadow-md sm:p-6"
             >
-              {/* Number */}
-              <div
-                className="
-                  flex
-                  h-9
-                  w-9
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-xl
-                  bg-red-50
-                  text-xs
-                  font-bold
-                  text-red-600
-                  transition-all
-                  duration-300
-                  group-hover:bg-red-600
-                  group-hover:text-white
-                "
-              >
-                {String(index + 1).padStart(2, "0")}
-              </div>
+              {/* ============================================= */}
+              {/* STEP BY STEP UNDERLINE ANIMATION */}
+              {/* ============================================= */}
+              <div className="relative flex items-start gap-4">
+                {/* Number */}
+                <div
+                  className="
+                    flex
+                    h-9
+                    w-9
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-red-50
+                    text-xs
+                    font-bold
+                    text-red-600
+                    transition-all
+                    duration-300
+                    group-hover:bg-red-600
+                    group-hover:text-white
+                  "
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </div>
 
-              {/* Content */}
-              <p className="pt-1 text-sm leading-7 text-gray-700 sm:text-base">
-                {reason}
-              </p>
+                {/* Content with Underline */}
+                <div className="flex-1 pt-1">
+                  <p className="text-sm leading-7 text-gray-700 sm:text-base">
+                    {reason}
+                  </p>
+                  
+                  {/* ============================================= */}
+                  {/* ANIMATED UNDERLINE - Step by Step */}
+                  {/* ============================================= */}
+                  <motion.div
+                    initial={{
+                      width: 0,
+                      opacity: 0,
+                    }}
+                    whileInView={{
+                      width: "100%",
+                      opacity: 1,
+                    }}
+                    viewport={{
+                      once: true,
+                      amount: 0.2,
+                    }}
+                    transition={{
+                      duration: 1.2,
+                      delay: 0.3 + index * 0.5, // Sequential delay
+                      ease: "easeInOut",
+                    }}
+                    className="mt-2 h-0.5 rounded-full bg-red-500"
+                  />
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>

@@ -1,29 +1,38 @@
 import { motion } from "framer-motion";
+import emLogo from "../../assets/logo/em.webp";
+import rmLogo from "../../assets/logo/rm.webp";
+import cmLogo from "../../assets/logo/cm.png";
 
 function MediaBrands() {
-  const brands = [
-    {
-      shortName: "EM",
-      name: "Electrical Mirror",
-      industry: "Electrical & Power",
-      description:
-        "A media platform for the electrical and power industry, covering the businesses, technologies and people driving the sector.",
-    },
-    {
-      shortName: "RM",
-      name: "Renewable Mirror",
-      industry: "Renewable & Clean Energy",
-      description:
-        "A media platform for the renewable and clean energy industry, connecting stakeholders across the energy transition.",
-    },
-    {
-      shortName: "CM",
-      name: "Construction Mirror",
-      industry: "Construction & Infrastructure",
-      description:
-        "A media platform for the construction, equipment and infrastructure industry, serving contractors, developers and manufacturers.",
-    },
-  ];
+ const brands = [
+  {
+    shortName: "EM",
+    logo: emLogo,
+    name: "Electrical Mirror",
+    industry: "Electrical & Power",
+    description:
+      "A media platform for the electrical and power industry, covering the businesses, technologies and people driving the sector.",
+    website: "https://electricalmirror.net/",
+  },
+  {
+    shortName: "RM",
+    logo: rmLogo,
+    name: "Renewable Mirror",
+    industry: "Renewable & Clean Energy",
+    description:
+      "A media platform for the renewable and clean energy industry, connecting stakeholders across the energy transition.",
+    website: "https://renewablemirror.com/",
+  },
+  {
+    shortName: "CM",
+    logo: cmLogo,
+    name: "Construction Mirror",
+    industry: "Construction & Infrastructure",
+    description:
+      "A media platform for the construction, equipment and infrastructure industry, serving contractors, developers and manufacturers.",
+    website: "https://constructionmirror.com/",
+  },
+];
 
   return (
     <section className="relative overflow-hidden bg-[#f8fafc] px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
@@ -146,7 +155,7 @@ function MediaBrands() {
                 {/* ================= TOP ================= */}
                 <div className="flex items-center justify-between">
 
-                  {/* Brand Short Name */}
+                  {/* Brand Logo */}
                   <motion.div
                     whileHover={{
                       scale: 1.08,
@@ -161,14 +170,17 @@ function MediaBrands() {
                       w-14
                       items-center
                       justify-center
+                      overflow-hidden
                       rounded-2xl
                       bg-[#07152f]
-                      text-sm
-                      font-bold
-                      text-white
+                      p-2
                     "
                   >
-                    {brand.shortName}
+                    <img
+                      src={brand.logo}
+                      alt={brand.name}
+                      className="h-full w-full object-contain"
+                    />
                   </motion.div>
 
                   {/* Media Badge */}
@@ -227,31 +239,33 @@ function MediaBrands() {
                 </p>
 
                 {/* ================= EXPLORE ================= */}
-                <div
-                  className="
-                    mt-7
-                    flex
-                    items-center
-                    gap-2
-                    text-sm
-                    font-semibold
-                    text-[#111827]
-                  "
-                >
-                  Explore Brand
+               <a
+  href={brand.website}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="
+    mt-7
+    inline-flex
+    items-center
+    gap-2
+    text-sm
+    font-semibold
+    text-[#111827]
+    transition-colors
+    duration-300
+    hover:text-red-600
+  "
+>
+  Explore Brand
 
-                  <motion.span
-                    whileHover={{
-                      x: 6,
-                    }}
-                    transition={{
-                      duration: 0.25,
-                    }}
-                    className="inline-block"
-                  >
-                    →
-                  </motion.span>
-                </div>
+  <motion.span
+    whileHover={{ x: 6 }}
+    transition={{ duration: 0.25 }}
+    className="inline-block"
+  >
+    →
+  </motion.span>
+</a>
 
               </motion.div>
             );
