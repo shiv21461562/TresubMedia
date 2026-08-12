@@ -53,15 +53,13 @@ function Ecosystem() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#f8fafc] px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
-
+    <section className="relative overflow-hidden bg-white px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
       {/* Soft background decoration */}
       <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-red-500/5 blur-3xl" />
 
       <div className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-blue-500/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
-
         {/* ================= HEADER ================= */}
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -77,25 +75,22 @@ function Ecosystem() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-60" />
                 <span className="relative h-2 w-2 rounded-full bg-red-500" />
               </span>
-
               Our Ecosystem
             </span>
           </div>
-
           {/* Heading */}
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-4xl">
+          <h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:px-0 sm:text-3xl lg:text-4xl">
             One Connected{" "}
-            <span className="text-red-600">
+            <span className="font-extrabold text-red-600">
               Business Ecosystem
             </span>
           </h2>
 
           {/* Description */}
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
-            Tresub Media brings together media and events under one
-            organised business ecosystem — each brand and platform
-            focused on a specific industry, and each connected back to
-            the same parent company.
+            Tresub Media brings together media and events under one organised
+            business ecosystem — each brand and platform focused on a specific
+            industry, and each connected back to the same parent company.
           </p>
         </motion.div>
 
@@ -137,10 +132,8 @@ function Ecosystem() {
               "
             >
               <div className="relative z-10">
-
                 {/* Top */}
                 <div className="flex items-center justify-between">
-
                   {/* Number */}
                   <motion.span
                     whileHover={{ scale: 1.1 }}
@@ -155,10 +148,7 @@ function Ecosystem() {
                   >
                     {item.number}
                   </motion.span>
-
-              
                 </div>
-
 
                 {/* Title */}
                 <h3
@@ -191,19 +181,11 @@ function Ecosystem() {
                 </p>
 
                 {/* Bottom */}
-                <div className="mt-7 flex items-center justify-between">
-
-               
-
-                </div>
-
+                <div className="mt-7 flex items-center justify-between"></div>
               </div>
             </motion.div>
           ))}
         </motion.div>
-
-    
-
       </div>
     </section>
   );

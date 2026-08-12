@@ -64,10 +64,10 @@ function WhyChoose() {
             WHY CHOOSE US
           </span>
 
-          <h2 className="mt-5 sm:mt-6 text-2xl sm:text-4xl lg:text-4xl font-extrabold text-slate-900 leading-tight px-2">
-            Why Millions Trust{" "}
-            <span className="text-red-600">Tresub Media</span>
-          </h2>
+         <h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl">
+  Why Millions Trust{" "}
+  <span className="font-extrabold text-red-600">Tresub Media</span>
+</h2>
 
           <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-slate-600 leading-6 sm:leading-8 max-w-2xl mx-auto px-2">
             We are committed to delivering fast, accurate and unbiased

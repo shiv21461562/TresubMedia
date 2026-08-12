@@ -151,38 +151,42 @@ function ProductsIntro({ loaded }) {
       {/* Content - Responsive with bottom padding on mobile */}
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-16 flex items-end sm:items-center min-h-[500px] sm:min-h-[550px] md:min-h-[600px] lg:min-h-[650px] pt-28 sm:pt-16 md:pt-20 lg:pt-24 pb-8 sm:pb-0">
         <div className="max-w-full sm:max-w-xl lg:max-w-[550px] text-left">
-          {/* OUR PRODUCTS */}
-          <span
-            className={`inline-block bg-red-600 text-white text-[10px] sm:text-xs font-bold tracking-[0.18em] px-4 sm:px-5 py-2 sm:py-2.5 rounded-md
-            transition-all duration-700
-            ${
-              loaded
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-6"
-            }`}
-          >
-            OUR PRODUCTS
-          </span>
+       
+      {/* OUR PRODUCTS */}
+{/* OUR PRODUCTS */}
+<span
+  className={`block w-fit mx-auto lg:mx-0 bg-red-600 text-white text-[10px] sm:text-xs font-bold tracking-[0.18em] px-4 sm:px-5 py-2 sm:py-2.5 rounded-md
+  transition-all duration-700
+  ${
+    loaded
+      ? "opacity-100 translate-y-0"
+      : "opacity-0 translate-y-6"
+  }`}
+>
+  OUR PRODUCTS
+</span>
 
-          {/* Heading */}
-          <h1
-            style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
-            }}
-            className={`mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05]
-            transition-all duration-700 delay-150
-            ${
-              loaded
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-6"
-            }`}
-          >
-            News.
-            <br />
-            Insights.
-            <br />
-            <span className="text-red-500">Impact.</span>
-          </h1>
+      
+{/* Heading */}
+<h1
+  style={{
+    fontFamily: "'Playfair Display', Georgia, serif",
+  }}
+className={`mt-4 sm:mt-6 pb-4 mb-4 sm:mb-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05] text-center lg:text-left
+transition-all duration-700 delay-150
+${
+  loaded
+    ? "opacity-100 translate-y-0"
+    : "opacity-0 translate-y-6"
+}`}
+>
+  News.
+  <br className="hidden sm:block" />
+  {" "}Insights.
+  <br className="hidden sm:block" />
+  {" "}
+  <span className="text-red-500">Impact.</span>
+</h1>
 
           {/* Description */}
           <p
@@ -279,9 +283,9 @@ export default function Product() {
             <span className="text-red-500 font-semibold tracking-[0.2em] text-[10px] sm:text-sm uppercase">
               Our Publications
             </span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white">
-              Trusted <span className="text-red-600">Across</span> Industries
-            </h2>
+           <h2 className="mt-3 px-4 text-center font-[Poppins] text-3xl font-semibold leading-[1.2] tracking-[-0.03em] text-white sm:mt-4 sm:px-0 sm:text-4xl md:text-5xl">
+  Trusted <span className="font-extrabold text-red-600">Across</span> Industries
+</h2>
             <p className="mt-3 sm:mt-5 text-sm sm:text-base md:text-lg text-gray-400 max-w-3xl mx-auto px-4 sm:px-0">
               Tresub Media Hub connects professionals through industry-leading
               publications covering Renewable Energy, Electrical and

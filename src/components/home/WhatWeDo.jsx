@@ -107,9 +107,13 @@ function WhatWeDo() {
             What We Do
           </motion.span>
 
-          <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-3xl">
-            Helping Businesses Build Visibility & Relationships
-          </h2>
+  <h2 className="mx-auto mt-5 max-w-3xl px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:text-3xl lg:px-0 lg:text-4xl">
+  Helping Businesses{" "}
+  <span className="font-extrabold">
+    Build Visibility
+  </span>{" "}
+  & Relationships
+</h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
             We help industry businesses build visibility and business

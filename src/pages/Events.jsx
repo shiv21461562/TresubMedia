@@ -192,7 +192,7 @@ function Reveal({ children, delay = 0, className = "" }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -232,39 +232,38 @@ function Events() {
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             {/* LEFT: TEXT */}
             <Reveal className="max-w-xl">
-              <SectionEyebrow>Tresub Media</SectionEyebrow>
-
-              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
-                Events that bring
-                <span className="block text-red-600">
-                  industries together.
-                </span>
-              </h1>
+            <h1 className="mt-4 px-4 text-center font-[Poppins] text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-[#111827] sm:px-0 sm:text-4xl md:text-5xl lg:text-5xl md:text-left">
+  Events that bring
+  <span className="block font-extrabold text-red-600">
+    industries together.
+  </span>
+</h1>
 
               <p className="mt-6 text-base sm:text-lg md:text-xl text-slate-500 leading-relaxed">
                 Tresub Media organises industry-focused events that bring
                 businesses and professionals together in person &mdash;
                 platforms for networking, knowledge exchange, business
-                development, product showcasing, brand visibility and
-                industry engagement.
+                development, product showcasing, brand visibility and industry
+                engagement.
               </p>
 
-              <div className="flex flex-wrap gap-x-8 gap-y-3 mt-8 text-sm font-semibold">
-                <a
-                  href="/contact"
-                  className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-full hover:bg-red-600 transition-colors duration-300"
-                >
-                  Get in Touch
-                  <ArrowUpRight size={16} />
-                </a>
-                <a
-                  href="#event-platforms"
-                  className="inline-flex items-center gap-1 text-slate-900 hover:text-red-600 transition-colors duration-300 self-center"
-                >
-                  Explore Events
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-3 mt-8 text-sm font-semibold">
+  <a
+    href="/contact"
+    className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2.5 sm:px-5 sm:py-3 rounded-full hover:bg-red-600 transition-colors duration-300"
+  >
+    Get in Touch
+    <ArrowUpRight size={14} />
+  </a>
+
+  <a
+    href="#event-platforms"
+    className="ml-1 sm:ml-0 inline-flex items-center gap-1 text-red-600 border border-red-600 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full hover:bg-red-600 hover:text-white transition-all duration-300 self-center text-xs sm:text-sm"
+  >
+    Explore Events
+    <ArrowUpRight size={13} />
+  </a>
+</div>
             </Reveal>
 
             {/* RIGHT: IMAGE */}
@@ -281,17 +280,18 @@ function Events() {
       </section>
 
       {/* EVENT PLATFORMS */}
+
       <section id="event-platforms" className="px-6 py-20 md:py-24">
         <div className="max-w-7xl mx-auto">
           <Reveal className="max-w-2xl mx-auto text-center mb-10 md:mb-14">
             <SectionEyebrow center>Our Events</SectionEyebrow>
-            <h2 className="text-3xl md:text-4xl font-bold">
-              Event Platforms
-            </h2>
+            <h2 className="mt-4 font-[Poppins] text-3xl font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] md:text-4xl">
+  Event Platforms
+</h2>
             <p className="mt-5 text-slate-500 leading-relaxed">
-              Three dedicated platforms &mdash; each built for a different
-              part of how the electrical, power and renewable energy
-              industries connect, exhibit and exchange ideas.
+              Three dedicated platforms &mdash; each built for a different part
+              of how the electrical, power and renewable energy industries
+              connect, exhibit and exchange ideas.
             </p>
             <span className="inline-block mt-4 text-sm text-slate-400">
               India &middot; 2026
@@ -382,34 +382,38 @@ function Events() {
       </section>
 
       {/* MEDIA & ADVERTISING */}
-      <section className="px-6 py-20 md:py-24 bg-slate-50 border-y border-slate-100">
+      <section className="px-6 py-16 md:py-24 bg-white border-y border-slate-100">
         <div className="max-w-7xl mx-auto">
-          <Reveal className="max-w-2xl mx-auto text-center mb-10 md:mb-14">
+          <Reveal className="max-w-2xl mx-auto text-center mb-8 md:mb-14">
             <SectionEyebrow center>Media &amp; Advertising</SectionEyebrow>
-            <h2 className="text-3xl md:text-4xl font-bold">
-              Media &amp; Advertising
-            </h2>
-            <p className="mt-5 text-slate-500 leading-relaxed">
+
+        <h2 className="mt-3 font-[Poppins] text-3xl font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:text-4xl md:text-5xl">
+  Media &amp; Advertising
+</h2>
+
+            <p className="mt-4 md:mt-5 text-sm sm:text-base text-slate-500 leading-6 md:leading-relaxed">
               Tresub Media offers businesses a range of media and advertising
               opportunities across Electrical Mirror, Renewable Mirror and
-              Construction Mirror, plus sponsorship and exhibition
-              opportunities across our event platforms. Every option is
-              designed to put your business in front of an industry-specific,
-              relevant audience.
+              Construction Mirror, plus sponsorship and exhibition opportunities
+              across our event platforms. Every option is designed to put your
+              business in front of an industry-specific, relevant audience.
             </p>
           </Reveal>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {mediaOfferings.map((offer, index) => {
               const Icon = offer.icon;
+
               return (
                 <Reveal key={index} delay={(index % 3) * 100}>
                   <div className="bg-white border border-slate-200 rounded-xl p-6 hover:border-red-600 hover:-translate-y-1 transition-all duration-300 h-full">
                     <Icon size={20} className="text-red-600 mb-4" />
-                    <h3 className="font-bold text-slate-900">
+
+                    <h3 className="font-bold text-slate-900 text-base sm:text-lg">
                       {offer.title}
                     </h3>
-                    <p className="text-slate-500 text-sm mt-2 leading-relaxed">
+
+                    <p className="text-slate-500 text-xs sm:text-sm mt-2 leading-6">
                       {offer.text}
                     </p>
                   </div>
@@ -418,24 +422,30 @@ function Events() {
             })}
           </div>
 
-          <Reveal className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-10 text-sm font-semibold">
+          {/* Action Buttons */}
+          <Reveal className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-3 md:gap-4 mt-10">
             <a
               href="/media-kit"
-              className="flex items-center gap-1 text-slate-900 hover:text-red-600 transition-colors duration-300"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 shadow-md shadow-red-600/20"
             >
-              Request Media Kit <ArrowUpRight size={14} />
+              Request Media Kit
+              <ArrowUpRight size={15} />
             </a>
+
             <a
               href="/contact"
-              className="flex items-center gap-1 text-slate-900 hover:text-red-600 transition-colors duration-300"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 shadow-md shadow-red-600/20"
             >
-              Talk to Our Team <ArrowUpRight size={14} />
+              Talk to Our Team
+              <ArrowUpRight size={15} />
             </a>
+
             <a
               href="/advertise"
-              className="flex items-center gap-1 text-slate-900 hover:text-red-600 transition-colors duration-300"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 shadow-md shadow-red-600/20"
             >
-              Advertise With Us <ArrowUpRight size={14} />
+              Advertise With Us
+              <ArrowUpRight size={15} />
             </a>
           </Reveal>
         </div>
@@ -446,7 +456,9 @@ function Events() {
         <div className="max-w-7xl mx-auto">
           <Reveal className="max-w-2xl mx-auto text-center mb-10 md:mb-14">
             <SectionEyebrow center>Partnerships</SectionEyebrow>
-            <h2 className="text-3xl md:text-4xl font-bold">Partnerships</h2>
+        <h2 className="mt-4 font-[Poppins] text-3xl font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] md:text-4xl">
+  Partnerships
+</h2>
             <p className="mt-5 text-slate-500 leading-relaxed">
               Tresub Media works with a range of organisations across media,
               events, exhibitions, knowledge, technology and industry
@@ -497,9 +509,9 @@ function Events() {
                   Partner With Us
                 </p>
 
-                <h2 className="text-3xl md:text-4xl font-bold">
-                  Want to be part of our next event?
-                </h2>
+               <h2 className="mt-4 font-[Poppins] text-3xl font-semibold leading-[1.2] tracking-[-0.03em] text-white md:text-4xl">
+  Want to be part of our next event?
+</h2>
 
                 <p className="text-slate-400 mt-4 max-w-xl">
                   Connect with TRESUB Media to explore partnerships,

@@ -37,12 +37,12 @@ function BusinessOpportunities() {
                 Business Opportunities
               </span>
 
-              <h2 className="mt-6 text-3xl font-extrabold leading-tight text-white sm:text-4xl">
-                Find The Right Way To{" "}
-                <span className="text-red-500">
-                  Work With Us
-                </span>
-              </h2>
+           <h2 className="mx-auto mt-6 px-4 text-left font-[Poppins] text-3xl font-semibold leading-[1.2] tracking-[-0.03em] text-white sm:px-0 sm:text-4xl">
+  Find The Right Way To{" "}
+  <span className="font-extrabold text-red-500">
+    Work With Us
+  </span>
+</h2>
 
               <p className="mt-6 text-sm leading-7 text-gray-300 sm:text-base">
                 Companies can work with Tresub Media in several ways —

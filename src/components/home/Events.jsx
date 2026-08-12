@@ -26,7 +26,7 @@ function Events() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#f8fafc] px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
+    <section className="relative overflow-hidden bg-white px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-7xl">
 
         {/* ================= HEADING ================= */}
@@ -69,10 +69,9 @@ function Events() {
             Our Events
           </motion.span>
 
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#111827] sm:text-4xl">
-            Events That Create Real Business Connections
-          </h2>
-
+         <h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl">
+  Events That Create Real Business Connections
+</h2>
           <p className="mt-5 text-sm leading-7 text-gray-600 sm:text-base">
             Our event platforms bring together businesses,
             professionals and industry leaders for meaningful

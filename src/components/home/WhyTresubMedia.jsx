@@ -12,7 +12,6 @@ function WhyTresubMedia() {
   return (
     <section className="relative overflow-hidden bg-white px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-7xl">
-
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -24,15 +23,14 @@ function WhyTresubMedia() {
           }}
           className="mx-auto max-w-3xl text-center"
         >
-        
-
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#111827] sm:text-4xl lg:text-5xl">
-            Why <span className="text-red-600">Tresub Media</span>
+          <h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl">
+            Why{" "}
+            <span className="font-extrabold text-red-600">Tresub Media</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
-            A focused, industry-first ecosystem built to help businesses
-            connect with the right audiences, platforms and opportunities.
+            A focused, industry-first ecosystem built to help businesses connect
+            with the right audiences, platforms and opportunities.
           </p>
         </motion.div>
 
@@ -61,7 +59,7 @@ function WhyTresubMedia() {
               whileHover={{
                 x: 6,
               }}
-              className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-[#f8fafc] p-5 transition-all duration-300 hover:border-red-200 hover:bg-white hover:shadow-md sm:p-6"
+              className="group relative overflow-hidden rounded-2xl  bg-white p-5 transition-all duration-300 hover:border-red-200 hover:bg-white hover:shadow-md sm:p-6"
             >
               {/* ============================================= */}
               {/* STEP BY STEP UNDERLINE ANIMATION */}
@@ -95,7 +93,7 @@ function WhyTresubMedia() {
                   <p className="text-sm leading-7 text-gray-700 sm:text-base">
                     {reason}
                   </p>
-                  
+
                   {/* ============================================= */}
                   {/* ANIMATED UNDERLINE - Step by Step */}
                   {/* ============================================= */}
@@ -124,7 +122,6 @@ function WhyTresubMedia() {
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );

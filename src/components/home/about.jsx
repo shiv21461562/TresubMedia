@@ -89,16 +89,18 @@ function About() {
             </motion.span>
 
             {/* Heading */}
-            <motion.h2
-              variants={fadeInUp}
-              initial="hidden"
-              animate={isInView ? "visible" : "hidden"}
-              transition={{ delay: 0.1 }}
-              className="mt-5 sm:mt-6 text-3xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-gray-900"
-            >
-              Delivering News
-              <br className="hidden sm:block" /> That Inspires Trust.
-            </motion.h2>
+         
+<motion.h2
+  variants={fadeInUp}
+  initial="hidden"
+  animate={isInView ? "visible" : "hidden"}
+  transition={{ delay: 0.1 }}
+  className="mt-5 px-4 text-left font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl"
+>
+  Delivering News
+  <br className="hidden sm:block" />
+  That Inspires Trust.
+</motion.h2>
 
             {/* Description */}
             <motion.p
@@ -106,7 +108,7 @@ function About() {
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
               transition={{ delay: 0.2 }}
-              className="mt-4 sm:mt-6 text-base sm:text-lg text-gray-600 leading-7 sm:leading-8 max-w-md lg:max-w-none"
+              className="mt-4 sm:mt-6 text-sm sm:text-lg text-gray-600 leading-6 sm:leading-8 max-w-md lg:max-w-none"
             >
               Tresub Media is an industry media and events company. We operate a
               portfolio of specialised media brands and event platforms that
@@ -115,22 +117,24 @@ function About() {
             </motion.p>
 
             {/* Features List */}
+         
             <motion.div
               variants={staggerContainer}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
-              className="mt-6 sm:mt-8 space-y-3 sm:space-y-4 w-full max-w-md lg:max-w-none"
+              className="mt-6 sm:mt-8 space-y-3 sm:space-y-4 w-full max-w-md lg:max-w-none mx-auto pl-4 sm:pl-0"
             >
               {features.map((item) => (
                 <motion.div
                   key={item}
                   variants={staggerItem}
-                  className="flex items-center justify-center lg:justify-start gap-3 group"
+                  className="flex items-center gap-3 group w-full"
                 >
                   <CheckCircle2
                     size={20}
                     className="text-red-500 group-hover:scale-110 transition-transform duration-200 flex-shrink-0"
                   />
+
                   <span className="text-gray-700 text-base sm:text-lg font-medium text-left">
                     {item}
                   </span>
@@ -145,7 +149,14 @@ function About() {
               animate={isInView ? "visible" : "hidden"}
               transition={{ delay: 0.5 }}
               onClick={() => navigate("/about")}
-              className="group mt-8 sm:mt-10 inline-flex items-center justify-center gap-2 border-2 border-red-600 text-red-600 px-6 sm:px-8 py-3 sm:py-4 rounded-3xl hover:bg-red-600 hover:text-white transition-all duration-300 w-full sm:w-auto"
+              className="group mt-6 sm:mt-10 inline-flex items-center justify-center gap-2
+             border-2 border-red-600 text-red-600
+             px-5 sm:px-8 py-2 sm:py-3
+             text-sm sm:text-base
+             rounded-full
+             hover:bg-red-600 hover:text-white
+             transition-all duration-300
+             w-auto"
             >
               Learn More
             </motion.button>

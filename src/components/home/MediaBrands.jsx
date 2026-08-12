@@ -35,7 +35,7 @@ function MediaBrands() {
 ];
 
   return (
-    <section className="relative overflow-hidden bg-[#f8fafc] px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
+    <section className="relative overflow-hidden bg-white px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-7xl">
 
         {/* ================= HEADER ================= */}
@@ -69,10 +69,13 @@ function MediaBrands() {
             Our Media Brands
           </motion.span>
 
-          {/* Heading */}
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#111827] sm:text-4xl">
-            Specialised Media For Every Industry
-          </h2>
+        {/* Heading */}
+<h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl">
+  One Connected{" "}
+  <span className="font-extrabold text-red-600">
+    Business Ecosystem
+  </span>
+</h2>
 
           {/* Description */}
           <p className="mt-5 text-sm leading-7 text-gray-600 sm:text-base">

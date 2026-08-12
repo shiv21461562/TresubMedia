@@ -71,16 +71,15 @@ const orbitLogos = [
 ];
 
 const POPUP_WIDTH = 240;
-const POPUP_EST_HEIGHT = 190; // rough estimate, only used to pick top vs bottom
+const POPUP_EST_HEIGHT = 190;
 const POPUP_GAP = 16;
 
 function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
   const [isPaused, setIsPaused] = useState(false);
-  const [popup, setPopup] = useState(null); // { item, left, top, placement, arrowLeft }
+  const [popup, setPopup] = useState(null);
   const closeTimer = useRef(null);
   const center = size / 2;
 
-  // ONE BIG CLEAN ORBIT
   const radius = center - badgeSize / 2 - 18;
 
   const getPosition = (index) => {
@@ -94,8 +93,6 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
     };
   };
 
-  // Compute popup position from the badge's REAL on-screen rect, so it
-  // always lands fully inside the viewport - never clipped top/bottom/side.
   const openPopup = (item, targetEl) => {
     clearTimeout(closeTimer.current);
     const rect = targetEl.getBoundingClientRect();
@@ -111,7 +108,8 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
     let left = centerX - POPUP_WIDTH / 2;
     left = Math.max(12, Math.min(left, window.innerWidth - POPUP_WIDTH - 12));
 
-    const top = placement === "top" ? rect.top - POPUP_GAP : rect.bottom + POPUP_GAP;
+    const top =
+      placement === "top" ? rect.top - POPUP_GAP : rect.bottom + POPUP_GAP;
     const arrowLeft = Math.max(20, Math.min(centerX - left, POPUP_WIDTH - 20));
 
     setIsPaused(true);
@@ -137,7 +135,6 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
     }
   };
 
-  // Close popup if the window is scrolled/resized (its position would go stale)
   useEffect(() => {
     if (!popup) return;
     const close = () => {
@@ -154,19 +151,16 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
 
   return (
     <div className="relative mx-auto" style={{ width: size, height: size }}>
-      {/* ================= MAIN ORBIT RING ================= */}
       <div
         className="absolute rounded-full border-2 border-[#B8860B]"
         style={{ inset: "7%" }}
       />
 
-      {/* ================= SOFT INNER GLOW ================= */}
       <div
         className="absolute rounded-full bg-[#B8860B]/5 blur-3xl"
         style={{ inset: "20%" }}
       />
 
-      {/* ================= CENTER HUB ================= */}
       <div
         className="
           absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
@@ -182,7 +176,6 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
         />
       </div>
 
-      {/* ================= ROTATING ORBIT ================= */}
       <div
         className="absolute inset-0"
         style={{
@@ -199,10 +192,13 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
             <div
               key={item.id}
               className="absolute"
-              style={{ width: badgeSize, height: badgeSize, left: pos.x, top: pos.y }}
+              style={{
+                width: badgeSize,
+                height: badgeSize,
+                left: pos.x,
+                top: pos.y,
+              }}
             >
-              {/* Counter-rotate wrapper: keeps the badge icon upright
-                  while the outer ring keeps spinning underneath it */}
               <div
                 className="relative w-full h-full"
                 style={{
@@ -227,7 +223,11 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
                   <img
                     src={item.logo}
                     alt={item.label}
-                    className="w-[65%] h-[65%] object-contain rounded-full pointer-events-none"
+                    className={`w-[75%] object-contain rounded-full pointer-events-none ${
+                      item.label === "PP" || item.label === "RePax"
+                        ? "h-[95%]"
+                        : "h-[75%]"
+                    }`}
                   />
                 </button>
               </div>
@@ -236,8 +236,6 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
         })}
       </div>
 
-      {/* ================= POPUP (portal - always positioned against the viewport,
-           so it can never end up hidden behind/above the orbit) ================= */}
       {popup &&
         createPortal(
           <div
@@ -249,7 +247,8 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
               left: popup.left,
               top: popup.top,
               width: POPUP_WIDTH,
-              transform: popup.placement === "top" ? "translateY(-100%)" : "none",
+              transform:
+                popup.placement === "top" ? "translateY(-100%)" : "none",
               zIndex: 9999,
             }}
           >
@@ -264,7 +263,8 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
               style={{
                 transformOrigin:
                   popup.placement === "top" ? "bottom center" : "top center",
-                animation: "popup-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+                animation:
+                  "popup-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards",
               }}
             >
               <div className="w-10 h-1 rounded-full bg-red-600 mb-3" />
@@ -287,7 +287,6 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
                 <ArrowRight size={14} />
               </a>
 
-              {/* Arrow points at the badge; flips depending on placement */}
               <div
                 className={`
                   absolute w-3.5 h-3.5 rotate-45 bg-[#0c0c0c] border-[#DAA520]/70
@@ -297,10 +296,9 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
               />
             </div>
           </div>,
-          document.body
+          document.body,
         )}
 
-      {/* ================= ANIMATION ================= */}
       <style>{`
         @keyframes orbit-spin {
           0% { transform: rotate(0deg); }
@@ -325,12 +323,202 @@ function OrbitLogos({ size = 420, badgeSize = 82, duration = 18 }) {
   );
 }
 
+function MobileLogoChips({ chipSize = 64, duration = 20 }) {
+  const [isPaused, setIsPaused] = useState(false);
+  const [popup, setPopup] = useState(null);
+  const closeTimer = useRef(null);
+
+  const openPopup = (item, targetEl) => {
+    clearTimeout(closeTimer.current);
+    const rect = targetEl.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const spaceAbove = rect.top;
+    const spaceBelow = window.innerHeight - rect.bottom;
+
+    const placement =
+      spaceAbove >= POPUP_EST_HEIGHT + POPUP_GAP || spaceAbove > spaceBelow
+        ? "top"
+        : "bottom";
+
+    let left = centerX - POPUP_WIDTH / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - POPUP_WIDTH - 12));
+
+    const top =
+      placement === "top" ? rect.top - POPUP_GAP : rect.bottom + POPUP_GAP;
+    const arrowLeft = Math.max(20, Math.min(centerX - left, POPUP_WIDTH - 20));
+
+    setIsPaused(true);
+    setPopup({ item, left, top, placement, arrowLeft });
+  };
+
+  const scheduleClose = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
+      setPopup(null);
+      setIsPaused(false);
+    }, 150);
+  };
+
+  const cancelClose = () => clearTimeout(closeTimer.current);
+
+  const toggleClickPopup = (item, targetEl) => {
+    if (popup?.item.id === item.id) {
+      setPopup(null);
+      setIsPaused(false);
+    } else {
+      openPopup(item, targetEl);
+    }
+  };
+
+  useEffect(() => {
+    if (!popup) return;
+    const close = () => {
+      setPopup(null);
+      setIsPaused(false);
+    };
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    return () => {
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
+    };
+  }, [popup]);
+
+  const loopItems = [...orbitLogos, ...orbitLogos];
+
+  return (
+    <div
+      className="relative w-full overflow-hidden py-2"
+      style={{
+        maskImage:
+          "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        WebkitMaskImage:
+          "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+      }}
+    >
+      <div
+        className="flex items-center gap-4 w-max"
+        style={{
+          animation: `chip-scroll-rtl ${duration}s linear infinite`,
+          animationPlayState: isPaused ? "paused" : "running",
+        }}
+      >
+        {loopItems.map((item, index) => (
+          <button
+            key={`${item.id}-${index}`}
+            type="button"
+            title={item.label}
+            onClick={(e) => toggleClickPopup(item, e.currentTarget)}
+            className="
+              shrink-0 rounded-2xl bg-black/85 backdrop-blur-md
+              border-2 border-[#B8860B] flex items-center justify-center
+              hover:border-[#DAA520] active:scale-95 transition-all duration-200
+              cursor-pointer
+            "
+            style={{ width: chipSize, height: chipSize }}
+          >
+            <img
+              src={item.logo}
+              alt={item.label}
+              className={`w-[75%] object-contain rounded-xl pointer-events-none ${
+                item.label === "PP" || item.label === "RePax"
+                  ? "h-[95%]"
+                  : "h-[75%]"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+
+      {popup &&
+        createPortal(
+          <div
+            key={popup.item.id}
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
+            style={{
+              position: "fixed",
+              left: popup.left,
+              top: popup.top,
+              width: POPUP_WIDTH,
+              transform:
+                popup.placement === "top" ? "translateY(-100%)" : "none",
+              zIndex: 9999,
+            }}
+          >
+            <div
+              className="
+                rounded-2xl border border-[#DAA520]/70
+                bg-gradient-to-b from-[#0c0c0c]/98 to-[#050505]/98
+                backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.6)]
+                ring-1 ring-[#B8860B]/20
+                p-4 relative
+              "
+              style={{
+                transformOrigin:
+                  popup.placement === "top" ? "bottom center" : "top center",
+                animation:
+                  "popup-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+              }}
+            >
+              <div className="w-10 h-1 rounded-full bg-red-600 mb-3" />
+
+              <h3 className="text-white font-bold text-base leading-snug">
+                {popup.item.title}
+              </h3>
+
+              <p className="mt-2 text-gray-300 text-xs leading-relaxed">
+                {popup.item.description}
+              </p>
+
+              <a
+                href={popup.item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex items-center gap-1.5 text-red-500 hover:text-red-400 text-xs font-semibold w-fit"
+              >
+                Explore Platform
+                <ArrowRight size={14} />
+              </a>
+
+              <div
+                className={`
+                  absolute w-3.5 h-3.5 rotate-45 bg-[#0c0c0c] border-[#DAA520]/70
+                  ${popup.placement === "top" ? "-bottom-[7px] border-r border-b" : "-top-[7px] border-l border-t"}
+                `}
+                style={{ left: popup.arrowLeft - 7 }}
+              />
+            </div>
+          </div>,
+          document.body,
+        )}
+
+      <style>{`
+        @keyframes chip-scroll-rtl {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        @keyframes popup-in {
+          0% {
+            opacity: 0;
+            transform: scale(0.92);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <section
-      className="relative min-h-screen flex items-start md:items-center overflow-hidden pb-8 md:pb-12"
+      className="relative min-h-[600px] md:min-h-screen flex items-start md:items-center overflow-hidden pb-6 md:pb-12"
       style={{
         backgroundImage: `url(${heroBg})`,
         backgroundSize: "cover",
@@ -338,7 +526,6 @@ function Hero() {
         backgroundRepeat: "no-repeat",
       }}
     >
-      {/* ========== NAVBAR ========== */}
       <nav className="absolute top-0 left-0 right-0 z-30 px-4 sm:px-6 lg:px-12 py-4 sm:py-5 backdrop-blur-sm bg-white/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -377,26 +564,28 @@ function Hero() {
         {isMenuOpen && (
           <div className="md:hidden absolute top-16 left-4 right-4 sm:left-6 sm:right-6 bg-white/95 backdrop-blur-lg rounded-xl p-6 border border-red-200 shadow-2xl">
             <div className="flex flex-col gap-4">
-              {["Home", "About", "Product", "Gallery", "Contact"].map((item) => (
-                <a
-                  key={item}
-                  href="#"
-                  className={`text-sm font-medium transition-colors duration-200 ${
-                    item === "Home" ? "text-red-600" : "text-gray-600 hover:text-red-600"
-                  }`}
-                >
-                  {item}
-                </a>
-              ))}
+              {["Home", "About", "Product", "Gallery", "Contact"].map(
+                (item) => (
+                  <a
+                    key={item}
+                    href="#"
+                    className={`text-sm font-medium transition-colors duration-200 ${
+                      item === "Home"
+                        ? "text-red-600"
+                        : "text-gray-600 hover:text-red-600"
+                    }`}
+                  >
+                    {item}
+                  </a>
+                ),
+              )}
             </div>
           </div>
         )}
       </nav>
 
-      {/* ========== HERO CONTENT ========== */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 md:pt-24 pb-8 md:pb-4">
         <div className="grid lg:grid-cols-[1fr_auto] items-center gap-6 lg:gap-12">
-          {/* LEFT: TEXT */}
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 sm:gap-3 rounded-full border border-white/40 bg-black/40 backdrop-blur-md px-3.5 sm:px-6 py-1.5 sm:py-3 shadow-2xl w-fit">
               <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
@@ -407,12 +596,18 @@ function Hero() {
                 Breaking News
               </span>
             </div>
-
-            <h1 className="mt-6 sm:mt-6 text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-5xl font-bold leading-[1.2] sm:leading-[1.15] text-white">
-              Connecting Industries Through Media,
-              <br />
+            <h1
+              className="mt-6 px-3 text-left font-[Poppins] text-[24px] font-semibold leading-[1.25] tracking-[-0.025em] text-white
+             xs:text-[26px]
+             sm:px-0 sm:text-4xl sm:leading-[1.2]
+             md:text-5xl
+             lg:text-5xl"
+            >
+              Connecting Industries Through{" "}
+              <span className="text-red-600">Media,</span>
+              <br className="hidden lg:block" />
               Events & Business
-              <span className="text-red-600"> Networks.</span>
+              <span className="font-extrabold text-red-600"> Networks.</span>
             </h1>
 
             <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed max-w-xl">
@@ -421,8 +616,6 @@ function Hero() {
               audience, build visibility and form meaningful industry
               connections.
             </p>
-
-          
 
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-4">
               <button className="w-[260px] sm:w-auto flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-5 sm:px-6 py-3 text-sm sm:text-base rounded-full transition-all duration-200 shadow-lg shadow-red-600/30 hover:shadow-red-600/50 sm:hover:scale-105">
@@ -435,15 +628,13 @@ function Hero() {
             </div>
           </div>
 
-          {/* RIGHT: ROTATING LOGO ORBIT */}
           <div className="hidden lg:flex items-end justify-end relative -right-8 top-36">
             <OrbitLogos size={340} badgeSize={62} duration={18} />
           </div>
         </div>
 
-        {/* Mobile/tablet version */}
-        <div className="lg:hidden mt-8 flex justify-center">
-          <OrbitLogos size={300} badgeSize={58} duration={18} />
+        <div className="lg:hidden mt-8">
+          <MobileLogoChips chipSize={64} duration={20} />
         </div>
       </div>
     </section>
