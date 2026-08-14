@@ -1,0 +1,468 @@
+/* =========================================
+   MAIN INTRO
+========================================= */
+
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  background: #000;
+
+  overflow: hidden;
+
+  /* 100% complete hone ke baad fade */
+  animation: introExit 0.5s ease 2.5s forwards;
+}
+
+/* =========================================
+   3D SCENE
+========================================= */
+
+.loader-scene {
+  position: relative;
+
+  width: min(720px, 82vw);
+  aspect-ratio: 1 / 0.65;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.intro-logo-wrapper {
+  position: relative;
+
+  z-index: 10;
+
+  width: min(650px, 75vw);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 1200px;
+  transform-style: preserve-3d;
+
+  animation: logoIntro 1.2s ease-out forwards;
+}
+
+.intro-logo {
+  width: 100%;
+  height: auto;
+
+  display: block;
+
+  object-fit: contain;
+
+  transform-style: preserve-3d;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* =========================================
+   3D RINGS
+========================================= */
+
+.orbit {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  border: 1px solid rgba(255, 190, 40, 0.65);
+
+  border-radius: 50%;
+
+  transform-style: preserve-3d;
+
+  pointer-events: none;
+
+  box-shadow: 0 0 6px rgba(255, 180, 0, 0.35);
+}
+
+/* Ring 1 */
+
+.orbit-one {
+  width: 95%;
+  height: 55%;
+
+  transform: translate(-50%, -50%) rotateX(68deg);
+
+  animation: orbitOne 3.5s linear infinite;
+}
+
+/* Ring 2 */
+
+.orbit-two {
+  width: 72%;
+  height: 72%;
+
+  transform: translate(-50%, -50%) rotateY(68deg) rotateX(10deg);
+
+  border-color: rgba(255, 190, 40, 0.55);
+
+  animation: orbitTwo 4s linear infinite;
+}
+
+/* Ring 3 */
+
+.orbit-three {
+  width: 85%;
+  height: 58%;
+
+  transform: translate(-50%, -50%) rotateX(55deg) rotateY(35deg) rotateZ(25deg);
+
+  border-color: rgba(255, 190, 40, 0.45);
+
+  animation: orbitThree 5s linear infinite;
+}
+
+/* =========================================
+   ORBIT DOTS
+========================================= */
+
+.orbit-dot {
+  position: absolute;
+
+  z-index: 5;
+
+  width: 6px;
+  height: 6px;
+
+  background: #fff;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.dot-one {
+  animation: dotOne 3.5s linear infinite;
+}
+
+.dot-two {
+  animation: dotTwo 4s linear infinite;
+}
+
+.dot-three {
+  animation: dotThree 5s linear infinite;
+}
+
+/* =========================================
+   LOADER BOX
+========================================= */
+
+.intro-loader-box {
+  position: absolute;
+
+  z-index: 20;
+
+  bottom: 9%;
+
+  width: min(420px, 70vw);
+
+  opacity: 1;
+}
+
+/* =========================================
+   LOADER TEXT
+========================================= */
+.loader-status {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 10px;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 3px;
+
+  color: #ff2b2b;
+}
+
+.loader-percent {
+  min-width: 42px;
+
+  text-align: right;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #ff2b2b;
+}
+/* =========================================
+   PROGRESS BAR
+========================================= */
+/* =========================================
+   PROGRESS BAR - GOLDEN
+========================================= */
+
+.intro-loader-line {
+  width: 100%;
+
+  height: 3px;
+
+  background: rgba(255, 190, 40, 0.20);
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 6px rgba(255, 180, 0, 0.3);
+}
+
+.intro-loader-progress {
+  height: 100%;
+
+  background: #ffbe28;
+
+  box-shadow:
+    0 0 8px rgba(255, 190, 40, 0.9),
+    0 0 16px rgba(255, 180, 0, 0.5);
+
+  transition: width 40ms linear;
+}
+
+/* =========================================
+   LOGO 3D ENTRY
+========================================= */
+
+@keyframes logoIntro {
+  0% {
+    opacity: 0;
+
+    transform: scale(0.85) translateY(15px);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: scale(1.02) translateY(0);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* =========================================
+   RING ANIMATIONS
+========================================= */
+
+@keyframes orbitOne {
+  0% {
+    transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitTwo {
+  0% {
+    transform: translate(-50%, -50%) rotateY(68deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotateY(68deg) rotateZ(-360deg);
+  }
+}
+
+@keyframes orbitThree {
+  0% {
+    transform: translate(-50%, -50%) rotateX(55deg) rotateY(35deg)
+      rotateZ(25deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotateX(55deg) rotateY(395deg)
+      rotateZ(385deg);
+  }
+}
+
+/* =========================================
+   DOT ANIMATIONS
+========================================= */
+
+@keyframes dotOne {
+  0% {
+    transform: rotate(0deg) translateX(310px) rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg) translateX(310px) rotate(-360deg);
+  }
+}
+
+@keyframes dotTwo {
+  0% {
+    transform: rotate(0deg) translateX(240px);
+  }
+
+  100% {
+    transform: rotate(-360deg) translateX(240px);
+  }
+}
+
+@keyframes dotThree {
+  0% {
+    transform: rotate(0deg) translateX(280px);
+  }
+
+  100% {
+    transform: rotate(360deg) translateX(280px);
+  }
+}
+
+/* =========================================
+   LOADER APPEAR
+========================================= */
+
+@keyframes loaderAppear {
+  from {
+    opacity: 0;
+
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   FADE OUT → WEBSITE
+========================================= */
+
+@keyframes introExit {
+  0% {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform: scale(1.03);
+
+    visibility: hidden;
+
+    pointer-events: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+/* =========================================
+   MOBILE
+========================================= */
+@media (max-width: 600px) {
+  .intro-loader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .loader-scene {
+    position: relative;
+    width: 68vw;
+    max-width: 280px;
+    aspect-ratio: 1 / 0.65; /* same as desktop */
+    top: auto;
+    left: auto;
+    transform: none;
+    perspective: 900px;
+  }
+
+  .intro-logo-wrapper {
+    width: 54vw;
+    max-width: 210px;
+  }
+
+  .orbit-one {
+    width: 95%;
+    height: 52%;
+  }
+
+  .orbit-two {
+    width: 72%;
+    height: 72%;
+  }
+
+  .orbit-three {
+    width: 85%;
+    height: 54%;
+  }
+
+  .dot-one,
+  .dot-two,
+  .dot-three {
+    display: none;
+  }
+
+  .intro-loader-box {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    width: 48vw;
+    max-width: 200px;
+    margin-top: 10px; /* thoda gap scene se */
+  }
+
+  .loader-status {
+    width: 100%;
+    margin-bottom: 6px;
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+
+  .loader-percent {
+    min-width: 30px;
+  }
+
+  .intro-loader-line {
+    width: 100%;
+    height: 2px;
+  }
+}
