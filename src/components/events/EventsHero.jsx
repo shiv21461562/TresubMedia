@@ -16,7 +16,7 @@ export default function EventsHero() {
               </span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg md:text-xl text-slate-500 leading-relaxed">
+            <p className="mt-5 sm:mt-6 text-[15px] sm:text-lg md:text-xl text-slate-500 leading-[1.75] sm:leading-relaxed max-w-[340px] sm:max-w-none mx-auto sm:mx-0">
               Tresub Media organises industry-focused events that bring
               businesses and professionals together in person &mdash; platforms
               for networking, knowledge exchange, business development, product

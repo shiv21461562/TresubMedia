@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Reveal from "./Reveal";
 
 export default function EventsCTA() {
@@ -27,13 +28,13 @@ export default function EventsCTA() {
 
             </div>
 
-            <a
-              href="/contact"
+            <Link
+              to="/contact"
               className="inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-6 py-3 rounded-full font-semibold hover:bg-red-600 hover:text-white transition-colors duration-300 whitespace-nowrap"
             >
               Get in Touch
               <ArrowUpRight size={18} />
-            </a>
+            </Link>
 
           </div>
 

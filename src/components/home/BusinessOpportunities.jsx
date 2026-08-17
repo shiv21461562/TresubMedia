@@ -60,7 +60,7 @@ function BusinessOpportunities() {
                 href="/contact"
                 className="mt-8 inline-flex rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
               >
-                Talk To Our Team →
+                Talk To Our Team 
               </a>
 
             </div>
