@@ -7,27 +7,28 @@ const TermsAndConditions = () => {
 
         {/* Header */}
         <div className="mb-10">
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.12em] text-gray-500">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.12em] text-red-600">
             TRESUB MEDIA
           </p>
 
-          <h1 className="text-4xl font-medium leading-tight text-[#2874B9] sm:text-5xl lg:text-[56px]">
+          <h1 className="text-4xl font-semibold leading-tight text-black sm:text-5xl lg:text-[56px]">
             Terms &amp; Conditions
           </h1>
 
-          <div className="mt-4 h-[3px] w-full bg-[#173D69]" />
+          <div className="mt-4 h-[3px] w-full bg-red-600" />
         </div>
 
         {/* Introduction */}
-        <p className="mb-12 max-w-5xl text-lg leading-8 text-gray-800 sm:text-xl">
+        <p className="mb-12 max-w-5xl text-lg leading-8 text-black sm:text-xl">
           These Terms &amp; Conditions govern your access to and use of the
           Tresub Media website and services.
         </p>
 
         {/* Introduction */}
         <section className="mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#173D69]">
-            1. Introduction and Acceptance of Terms
+          <h2 className="mb-3 text-2xl font-semibold text-black">
+            <span className="text-red-600">1.</span>{" "}
+            Introduction and Acceptance of Terms
           </h2>
 
           <p className="text-base leading-8 text-gray-600 sm:text-lg">
@@ -40,8 +41,9 @@ const TermsAndConditions = () => {
 
         {/* Use of Website */}
         <section className="mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#173D69]">
-            2. Use of Website
+          <h2 className="mb-3 text-2xl font-semibold text-black">
+            <span className="text-red-600">2.</span>{" "}
+            Use of Website
           </h2>
 
           <p className="text-base leading-8 text-gray-600 sm:text-lg">
@@ -53,8 +55,9 @@ const TermsAndConditions = () => {
 
         {/* Intellectual Property */}
         <section className="mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#173D69]">
-            3. Intellectual Property
+          <h2 className="mb-3 text-2xl font-semibold text-black">
+            <span className="text-red-600">3.</span>{" "}
+            Intellectual Property
           </h2>
 
           <p className="text-base leading-8 text-gray-600 sm:text-lg">
@@ -67,8 +70,9 @@ const TermsAndConditions = () => {
 
         {/* Advertising */}
         <section className="mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#173D69]">
-            4. Advertising, Sponsorship and Event Terms
+          <h2 className="mb-3 text-2xl font-semibold text-black">
+            <span className="text-red-600">4.</span>{" "}
+            Advertising, Sponsorship and Event Terms
           </h2>
 
           <p className="text-base leading-8 text-gray-600 sm:text-lg">
@@ -81,8 +85,9 @@ const TermsAndConditions = () => {
 
         {/* Liability */}
         <section className="mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#173D69]">
-            5. Limitation of Liability
+          <h2 className="mb-3 text-2xl font-semibold text-black">
+            <span className="text-red-600">5.</span>{" "}
+            Limitation of Liability
           </h2>
 
           <p className="text-base leading-8 text-gray-600 sm:text-lg">
@@ -95,8 +100,9 @@ const TermsAndConditions = () => {
 
         {/* Governing Law */}
         <section className="mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#173D69]">
-            6. Governing Law
+          <h2 className="mb-3 text-2xl font-semibold text-black">
+            <span className="text-red-600">6.</span>{" "}
+            Governing Law
           </h2>
 
           <p className="text-base leading-8 text-gray-600 sm:text-lg">
@@ -109,8 +115,9 @@ const TermsAndConditions = () => {
 
         {/* Changes */}
         <section className="mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#173D69]">
-            7. Changes to Terms
+          <h2 className="mb-3 text-2xl font-semibold text-black">
+            <span className="text-red-600">7.</span>{" "}
+            Changes to Terms
           </h2>
 
           <p className="text-base leading-8 text-gray-600 sm:text-lg">
@@ -122,8 +129,9 @@ const TermsAndConditions = () => {
 
         {/* Contact */}
         <section className="mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#173D69]">
-            8. Contact Information
+          <h2 className="mb-3 text-2xl font-semibold text-black">
+            <span className="text-red-600">8.</span>{" "}
+            Contact Information
           </h2>
 
           <p className="text-base leading-8 text-gray-600 sm:text-lg">
@@ -134,8 +142,8 @@ const TermsAndConditions = () => {
         </section>
 
         {/* Legal Note */}
-        <div className="mt-12 border-l-4 border-[#2874B9] bg-[#F4F7FA] px-5 py-5 text-sm leading-7 text-gray-600 sm:px-6">
-          <strong className="text-[#173D69]">Important:</strong>{" "}
+        <div className="mt-12 border-l-4 border-red-600 bg-gray-50 px-5 py-5 text-sm leading-7 text-gray-600 sm:px-6">
+          <strong className="text-black">Important:</strong>{" "}
           The final legal wording should be reviewed and approved by Tresub
           Media&apos;s qualified legal counsel before publication.
         </div>

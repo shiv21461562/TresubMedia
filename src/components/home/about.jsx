@@ -79,28 +79,46 @@ function About() {
             className="order-2 lg:order-1 flex flex-col items-center text-center lg:items-start lg:text-left"
           >
             {/* Tag */}
-            <motion.span
+            <motion.div
               variants={fadeInUp}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
-              className="inline-block bg-red-50 text-red-600 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold border border-red-200"
+              className="flex items-center justify-center gap-5"
             >
-              ABOUT US
-            </motion.span>
+              {/* Left Line */}
+              <span className="h-[2px] w-12 sm:w-16 bg-red-600" />
+
+              {/* Text */}
+              <span
+                className="
+      text-red-600
+      text-xs sm:text-sm
+      font-semibold
+      uppercase
+      tracking-[0.28em]
+      whitespace-nowrap
+    "
+              >
+                ABOUT US
+              </span>
+
+              {/* Right Line */}
+              <span className="h-[2px] w-12 sm:w-16 bg-red-600" />
+            </motion.div>
 
             {/* Heading */}
-         
-<motion.h2
-  variants={fadeInUp}
-  initial="hidden"
-  animate={isInView ? "visible" : "hidden"}
-  transition={{ delay: 0.1 }}
-  className="mt-5 px-4 text-left font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl"
->
-  Delivering News
-  <br className="hidden sm:block" />
-  That Inspires Trust.
-</motion.h2>
+
+            <motion.h2
+              variants={fadeInUp}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              transition={{ delay: 0.1 }}
+              className="mt-5 px-4 text-left font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl"
+            >
+              Delivering News
+              <br className="hidden sm:block" />
+              That Inspires Trust.
+            </motion.h2>
 
             {/* Description */}
             <motion.p
@@ -117,12 +135,22 @@ function About() {
             </motion.p>
 
             {/* Features List */}
-         
+
+            {/* Features List */}
+
             <motion.div
               variants={staggerContainer}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
-              className="mt-6 sm:mt-8 space-y-3 sm:space-y-4 w-full max-w-md lg:max-w-none mx-auto pl-4 sm:pl-0"
+              className="
+    mt-6 sm:mt-8
+    space-y-3 sm:space-y-4
+    w-full
+    max-w-md
+    lg:max-w-none
+    mx-auto
+    pl-4 sm:pl-0
+  "
             >
               {features.map((item) => (
                 <motion.div
@@ -132,31 +160,57 @@ function About() {
                 >
                   <CheckCircle2
                     size={20}
-                    className="text-red-500 group-hover:scale-110 transition-transform duration-200 flex-shrink-0"
+                    className="
+          text-red-500
+          group-hover:scale-110
+          transition-transform
+          duration-200
+          flex-shrink-0
+        "
                   />
 
-                  <span className="text-gray-700 text-base sm:text-lg font-medium text-left">
+                  <span
+                    className="
+          text-gray-700
+          text-[15px] sm:text-lg
+          font-normal sm:font-medium
+          text-left
+        "
+                  >
                     {item}
                   </span>
                 </motion.div>
               ))}
             </motion.div>
 
-            {/* Button - Only Red Border, No Background */}
             <motion.button
               variants={fadeInUp}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
               transition={{ delay: 0.5 }}
               onClick={() => navigate("/about")}
-              className="group mt-6 sm:mt-10 inline-flex items-center justify-center gap-2
-             border-2 border-red-600 text-red-600
-             px-5 sm:px-8 py-2 sm:py-3
-             text-sm sm:text-base
-             rounded-full
-             hover:bg-red-600 hover:text-white
-             transition-all duration-300
-             w-auto"
+              className="
+    group
+    self-start
+    ml-5 sm:ml-0
+    mt-6 sm:mt-10
+    inline-flex
+    items-center
+    justify-center
+    gap-2
+    border
+    border-red-500
+    text-red-600
+    px-5 sm:px-8
+    py-2 sm:py-3
+    text-sm sm:text-base
+    rounded-full
+    hover:bg-red-600
+    hover:text-white
+    transition-all
+    duration-300
+    w-auto
+  "
             >
               Learn More
             </motion.button>

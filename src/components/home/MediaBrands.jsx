@@ -59,15 +59,34 @@ function MediaBrands() {
           className="mx-auto max-w-3xl text-center"
         >
           {/* Label */}
-          <motion.span
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex rounded-full bg-red-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-red-600"
-          >
-            Our Media Brands
-          </motion.span>
+    {/* Label */}
+<motion.div
+  initial={{ opacity: 0, y: 10 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.5 }}
+  className="flex items-center justify-center gap-4 sm:gap-5"
+>
+  {/* Left Line */}
+  <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+
+  {/* Text */}
+  <span
+    className="
+      text-red-600
+      text-xs sm:text-sm
+      font-semibold
+      uppercase
+      tracking-[0.24em] sm:tracking-[0.28em]
+      whitespace-nowrap
+    "
+  >
+    Our Media Brands
+  </span>
+
+  {/* Right Line */}
+  <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+</motion.div>
 
         {/* Heading */}
 <h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl">

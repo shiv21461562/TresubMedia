@@ -157,16 +157,21 @@ function Contact() {
   return (
     <>
       <div className="bg-white overflow-x-hidden">
-        {/* ========== HERO SECTION ========== */}
 
-        <section className="relative overflow-hidden min-h-[640px] h-[75vh] sm:h-[640px] md:h-[700px] lg:h-[750px] xl:h-screen xl:min-h-[750px] xl:max-h-[900px]">
+
+
+
+
+
+        {/* ========== HERO SECTION ========== */}
+        <section className="relative overflow-hidden min-h-[640px] sm:h-[640px] md:h-[700px] lg:h-[750px] xl:h-screen xl:min-h-[750px] xl:max-h-[900px]">
           {/* Background Image */}
           <div className="absolute inset-0">
             <img
               src={contactBG}
               alt="Tresub Media background"
               className={`w-full h-full object-cover object-left sm:object-center transition-all duration-1000 ease-out
-${mounted ? "opacity-100 scale-100" : "opacity-0 scale-100"}`}
+        ${mounted ? "opacity-100 scale-100" : "opacity-0 scale-100"}`}
             />
           </div>
 
@@ -183,77 +188,115 @@ ${mounted ? "opacity-100 scale-100" : "opacity-0 scale-100"}`}
           </div>
 
           {/* Hero Content */}
-          <div className="relative z-10 h-full">
-            <div className="h-full flex items-center px-4 xs:px-6 sm:px-8 lg:px-12 xl:px-16">
-              <div className="w-full max-w-4xl">
+          <div className="relative z-10 min-h-[640px] sm:h-full">
+            <div className="h-full flex items-center px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-0">
+              <div className="w-full max-w-4xl mx-auto sm:mx-0">
                 {/* Small Label */}
                 <div
-                  className={`inline-flex items-center gap-2 mb-4 sm:mb-5
-            transition-all duration-700 ease-out
-            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"}`}
+                  className={`
+    flex w-fit items-center gap-2
+    pt-10 sm:pt-0
+    mb-4 sm:mb-5
+    mx-auto sm:mx-0
+    transition-all duration-700 ease-out
+    ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"}
+  `}
                 >
-                  <span className="w-8 sm:w-10 h-[2px] bg-red-600"></span>
+                  {/* Left Red Line */}
+                  <span className="w-8 sm:w-10 h-[2px] bg-red-600 shrink-0"></span>
 
+                  {/* Label */}
                   <span
-                    className="text-[10px] sm:text-xs font-bold uppercase
-            tracking-[0.2em] text-[#14263D]"
+                    className="
+      block
+      text-center sm:text-left
+      text-[10px] sm:text-xs
+      font-bold uppercase
+      tracking-[0.2em]
+      text-[#14263D]
+    "
                   >
                     Let's Connect
                   </span>
-                </div>
-
+                </div>{" "}
                 {/* Heading */}
                 <h1
-                  className={`text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl
-    font-[Poppins] font-semibold tracking-[-0.03em] text-[#14263D] leading-[1.05]
-    transition-all duration-700 ease-out
-    ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"}`}
+                  className={`
+            text-center sm:text-left
+            text-4xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl
+            font-[Poppins] font-semibold tracking-[-0.03em]
+            text-[#14263D] leading-[1.05]
+            transition-all duration-700 ease-out
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"}
+          `}
                 >
                   GET IN{" "}
                   <span className="font-extrabold text-red-600">TOUCH</span>
                 </h1>
-
+                {/* Paragraph */}
                 <p
-                  className={`mt-4 max-w-xl font-[Poppins] text-sm font-normal leading-relaxed tracking-[-0.01em] text-[#14263D]/80
-    sm:mt-5 sm:text-base
-    md:text-lg
-    lg:text-xl
-    transition-all duration-700 ease-out delay-150
-    ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+                  className={`
+            mt-5 mx-auto max-w-[320px] text-center
+            font-[Poppins] text-[15px] font-normal leading-6 tracking-[-0.01em]
+            text-[#14263D]/70
+            sm:mt-5 sm:mx-0 sm:max-w-xl sm:text-left sm:text-base
+            md:text-lg lg:text-xl
+            transition-all duration-700 ease-out delay-150
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
+          `}
                 >
                   Have a question, idea, or business opportunity? We'd love to
                   hear from you and explore how we can work together.
                 </p>
-
                 {/* Contact Information */}
                 <div
-                  className={`mt-6 sm:mt-8 lg:mt-9
-    transition-all duration-700 ease-out delay-300
-    ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+                  className={`
+            mt-9 sm:mt-8 lg:mt-9
+            transition-all duration-700 ease-out delay-300
+            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}
+          `}
                 >
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-1 sm:gap-x-4 lg:gap-x-6 max-w-3xl">
+                  {/* Mobile: stacked rows */}
+                  <div className="flex flex-col gap-6 sm:hidden max-w-xs mx-auto">
                     {heroQuickInfo.map(({ Icon, title, lines }) => (
-                      <div
-                        key={title}
-                        className="min-w-0 text-left first:translate-x-6 sm:first:translate-x-0"
-                      >
+                      <div key={title} className="flex items-center gap-4">
                         <Icon
-                          className="text-red-600 w-5 h-5 sm:w-6 sm:h-6"
+                          className="text-red-600 w-7 h-7 shrink-0"
+                          strokeWidth={1.6}
+                        />
+                        <span className="w-px self-stretch bg-[#14263D]/15" />
+                        <div className="text-left">
+                          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#14263D]">
+                            {title}
+                          </p>
+                          {lines.map((line) => (
+                            <p
+                              key={line}
+                              className="text-sm font-medium mt-0.5 text-[#14263D]"
+                            >
+                              {line}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Desktop grid (unchanged) */}
+                  <div className="hidden sm:grid grid-cols-4 gap-x-4 lg:gap-x-6 max-w-3xl">
+                    {heroQuickInfo.map(({ Icon, title, lines }) => (
+                      <div key={title} className="min-w-0 text-left">
+                        <Icon
+                          className="text-red-600 w-6 h-6"
                           strokeWidth={1.8}
                         />
-
-                        <p
-                          className="mt-1.5 text-[9px] sm:text-[10px]
-            font-bold uppercase tracking-[0.12em] text-[#14263D]"
-                        >
+                        <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#14263D]">
                           {title}
                         </p>
-
                         {lines.map((line) => (
                           <p
                             key={line}
-                            className="text-[11px] sm:text-xs md:text-sm
-              font-medium mt-1 text-[#14263D] whitespace-nowrap"
+                            className="text-xs md:text-sm font-medium mt-1 text-[#14263D] whitespace-nowrap"
                           >
                             {line}
                           </p>
@@ -262,59 +305,82 @@ ${mounted ? "opacity-100 scale-100" : "opacity-0 scale-100"}`}
                     ))}
                   </div>
                 </div>
-
                 {/* CTA Buttons */}
                 <div
-                  className={`mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4
-            transition-all duration-700 ease-out delay-500
-            ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+                  className={`
+    mt-8 sm:mt-9
+    flex flex-row
+    items-center justify-center sm:justify-start
+    gap-2.5 sm:gap-3
+    w-full sm:w-auto
+    transition-all duration-700 ease-out delay-500
+    ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
+  `}
                 >
+                  {/* Send Enquiry */}
                   <a
                     href="#contact-form"
-                    className="inline-flex items-center justify-center 
-bg-red-600 hover:bg-red-700 text-white 
-px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg 
-text-xs sm:text-sm font-semibold 
-transition-all duration-300 hover:scale-105 
-shadow-lg shadow-red-200
-translate-x-5 sm:translate-x-0"
+                    className="
+      inline-flex items-center justify-center
+      gap-1.5
+      bg-red-600 hover:bg-red-700
+      text-white
+      px-4 sm:px-5
+      py-2.5
+      rounded-lg
+      text-xs sm:text-sm
+      font-semibold
+      whitespace-nowrap
+      transition-all duration-300
+      hover:-translate-y-0.5
+      active:scale-95
+      shadow-md shadow-red-200
+    "
                   >
+                    <Send className="w-4 h-4 shrink-0" />
                     Send an Enquiry
                   </a>
 
+                  {/* Call Us */}
                   <a
                     href="tel:+917428693331"
-                    className="inline-flex items-center justify-center 
-bg-white/80 hover:bg-white backdrop-blur-sm 
-border border-[#14263D]/15 text-[#14263D] 
-px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg 
-text-xs sm:text-sm font-semibold 
-transition-all duration-300 hover:scale-105
-translate-x-6 sm:translate-x-0"
+                    className="
+      inline-flex items-center justify-center
+      gap-1.5
+      bg-white
+      hover:bg-gray-50
+      border border-[#14263D]/20
+      text-[#14263D]
+      px-4 sm:px-5
+      py-2.5
+      rounded-lg
+      text-xs sm:text-sm
+      font-semibold
+      whitespace-nowrap
+      transition-all duration-300
+      hover:-translate-y-0.5
+      active:scale-95
+    "
                   >
+                    <Phone className="w-4 h-4 shrink-0" />
                     Call Us
                   </a>
                 </div>
-
                 {/* Bottom Trust Text */}
                 <div
-                  className={`mt-7 sm:mt-10 flex items-center gap-3
+                  className={`mt-8 sm:mt-10 flex items-center justify-center sm:justify-start gap-3 max-w-xs sm:max-w-none mx-auto sm:mx-0
             transition-all duration-700 ease-out delay-700
             ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`}
                 >
-                  <div
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full
-            bg-red-100 flex items-center justify-center"
-                  >
+                  <div className="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4 text-red-600" />
                   </div>
 
-                  <div>
-                    <p className="text-[10px] sm:text-xs font-semibold text-[#14263D]">
+                  <div className="text-left">
+                    <p className="text-xs font-semibold text-[#14263D]">
                       We usually respond within 24 hours
                     </p>
-
-                    <p className="text-[9px] sm:text-[10px] text-[#14263D]/60 mt-0.5">
+                    <p className="text-[10px] text-[#14263D]/60 mt-0.5">
                       Your message is important to us.
                     </p>
                   </div>
@@ -323,6 +389,11 @@ translate-x-6 sm:translate-x-0"
             </div>
           </div>
         </section>
+
+
+
+
+
 
         {/* Contact Form */}
         <section id="contact-form" className="py-10 sm:py-16 md:py-20 lg:py-24">
@@ -350,17 +421,20 @@ translate-x-6 sm:translate-x-0"
                   className={`${revealBase} ${formHeadIn ? revealShown : revealHidden}`}
                 >
                   <h2 className="mb-2 text-center font-[Poppins] text-2xl font-semibold leading-[1.2] tracking-[-0.03em] text-[#14263D] sm:mb-4 sm:text-3xl sm:text-left md:text-4xl">
-                    Send us a{" "}
-                    <span className="font-extrabold text-red-600">Message</span>
+                    Let’s Start a{" "}
+                    <span className="font-extrabold text-red-600">
+                      Conversation
+                    </span>
                   </h2>
                   <p className="text-[#14263D]/70 mb-5 sm:mb-8 md:mb-10 text-xs xs:text-sm sm:text-base md:text-lg text-center sm:text-left">
-                    Fill out the form below and our team will get back to you as
-                    soon as possible.
+                    Whether you’re looking to collaborate, explore a
+                    partnership, or have a question, we’re here to help. Let’s
+                    start a conversation.
                   </p>
                 </div>
                 <form
                   onSubmit={handleSubmit}
-                  className="w-full max-w-2xl mx-auto space-y-4"
+                  className="w-[92%] xs:w-[88%] sm:w-full max-w-2xl mx-auto space-y-3 sm:space-y-2"
                 >
                   {/* Company */}
                   <input
@@ -368,7 +442,22 @@ translate-x-6 sm:translate-x-0"
                     name="company"
                     placeholder="Company"
                     required
-                    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                    className="
+  w-full h-12 sm:h-14
+  rounded-xl
+  border border-gray-200
+  bg-gray-50/40
+  px-5
+  text-sm text-gray-700
+  placeholder:text-gray-400
+  outline-none
+  transition-all duration-300
+  hover:border-gray-300
+  focus:border-red-500
+  focus:bg-white
+  focus:ring-4
+  focus:ring-red-500/10
+"
                   />
 
                   {/* Designation */}
@@ -377,7 +466,22 @@ translate-x-6 sm:translate-x-0"
                     name="designation"
                     placeholder="Designation"
                     required
-                    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                    className="
+  w-full h-12 sm:h-14
+  rounded-xl
+  border border-gray-200
+  bg-gray-50/40
+  px-5
+  text-sm text-gray-700
+  placeholder:text-gray-400
+  outline-none
+  transition-all duration-300
+  hover:border-gray-300
+  focus:border-red-500
+  focus:bg-white
+  focus:ring-4
+  focus:ring-red-500/10
+"
                   />
 
                   {/* Email */}
@@ -386,7 +490,22 @@ translate-x-6 sm:translate-x-0"
                     name="email"
                     placeholder="Email"
                     required
-                    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                    className="
+  w-full h-12 sm:h-14
+  rounded-xl
+  border border-gray-200
+  bg-gray-50/40
+  px-5
+  text-sm text-gray-700
+  placeholder:text-gray-400
+  outline-none
+  transition-all duration-300
+  hover:border-gray-300
+  focus:border-red-500
+  focus:bg-white
+  focus:ring-4
+  focus:ring-red-500/10
+"
                   />
 
                   {/* Phone */}
@@ -395,7 +514,22 @@ translate-x-6 sm:translate-x-0"
                     name="phone"
                     placeholder="Phone"
                     required
-                    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                    className="
+  w-full h-12 sm:h-14
+  rounded-xl
+  border border-gray-200
+  bg-gray-50/40
+  px-5
+  text-sm text-gray-700
+  placeholder:text-gray-400
+  outline-none
+  transition-all duration-300
+  hover:border-gray-300
+  focus:border-red-500
+  focus:bg-white
+  focus:ring-4
+  focus:ring-red-500/10
+"
                   />
 
                   {/* Enquiry Type */}
@@ -403,7 +537,22 @@ translate-x-6 sm:translate-x-0"
                     name="enquiry_type"
                     defaultValue=""
                     required
-                    className="w-full h-12 border border-gray-200 rounded-lg px-4 text-sm text-gray-600 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white"
+                    className="
+  w-full h-12 sm:h-14
+  rounded-xl
+  border border-gray-200
+  bg-gray-50/40
+  px-5
+  text-sm text-gray-600
+  outline-none
+  cursor-pointer
+  transition-all duration-300
+  hover:border-gray-300
+  focus:border-red-500
+  focus:bg-white
+  focus:ring-4
+  focus:ring-red-500/10
+"
                   >
                     <option value="" disabled>
                       Enquiry Type
@@ -428,7 +577,24 @@ translate-x-6 sm:translate-x-0"
                     rows={4}
                     placeholder="Message"
                     required
-                    className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-[#D49A24] focus:border-[#D49A24] outline-none transition-all duration-300 bg-gray-50/50 focus:bg-white resize-none"
+                    className="
+  w-full
+  min-h-[130px]
+  rounded-xl
+  border border-gray-200
+  bg-gray-50/40
+  px-5 py-4
+  text-sm text-gray-700
+  placeholder:text-gray-400
+  outline-none
+  transition-all duration-300
+  resize-none
+
+  focus:border-red-500
+  focus:bg-white
+  focus:ring-4
+  focus:ring-red-500/10
+"
                   ></textarea>
 
                   {/* Submit Button */}
@@ -444,6 +610,10 @@ translate-x-6 sm:translate-x-0"
             </div>
           </div>
         </section>
+
+
+
+
 
         {/* ========== OFFICE LOCATION ========== */}
         <section className="py-14 sm:py-18 lg:py-20 bg-white relative overflow-hidden">
@@ -768,4 +938,3 @@ translate-x-6 sm:translate-x-0"
 }
 
 export default Contact;
-

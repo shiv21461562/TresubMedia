@@ -13,15 +13,40 @@ export default function AboutCTA() {
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
 
         {/* Badge */}
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="inline-flex px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-xs sm:text-sm font-semibold"
-        >
-          Join Our Community
-        </motion.span>
+  {/* Label */}
+<motion.div
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ delay: 0.2 }}
+  className="
+    flex
+    items-center
+    justify-center
+    gap-4
+    sm:gap-5
+  "
+>
+  {/* Left Line */}
+  <span className="h-[2px] w-10 sm:w-16 bg-red-500" />
+
+  {/* Text */}
+  <span
+    className="
+      text-red-500
+      text-xs sm:text-sm
+      font-semibold
+      uppercase
+      tracking-[0.2em] sm:tracking-[0.24em]
+      whitespace-nowrap
+    "
+  >
+    Join Our Community
+  </span>
+
+  {/* Right Line */}
+  <span className="h-[2px] w-10 sm:w-16 bg-red-500" />
+</motion.div>
 
         {/* Heading */}
         <motion.h2

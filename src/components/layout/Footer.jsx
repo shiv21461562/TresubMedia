@@ -82,34 +82,38 @@
                 </ul>
               </div>
 
+
+
               {/* Services - Mobile Centered */}
-              <div className="text-center sm:text-left">
-                <h3 className="font-serif text-gray-900 font-bold text-base sm:text-lg tracking-wide mb-4 sm:mb-6 relative inline-block">
-                  SERVICES
-                  <span className="absolute -bottom-2 left-1/2 sm:left-0 transform -translate-x-1/2 sm:transform-none w-10 h-0.5 bg-red-500 rounded-full"></span>
-                </h3>
-                <ul className="space-y-2.5 sm:space-y-3">
-                  {[
-                    "Subscriptions",
-                    "Membership Plans",
-                    "Business Partnerships",
-                    "Career Opportunities",
-                  ].map((item, index) => (
-                    <li key={index}>
-                      <a
-                        href="#"
-                        className="text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-900 hover:translate-x-1 transition-all duration-300 inline-flex items-center gap-1 group justify-center sm:justify-start"
-                      >
-                        <FaChevronRight
-                          size={10}
-                          className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-red-500"
-                        />
-                        {item}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="text-center sm:text-left">
+  <h3 className="font-serif text-gray-900 font-bold text-base sm:text-lg tracking-wide mb-4 sm:mb-6 relative inline-block">
+    SERVICES
+
+    <span className="absolute -bottom-2 left-1/2 sm:left-0 transform -translate-x-1/2 sm:transform-none w-10 h-0.5 bg-red-500 rounded-full"></span>
+  </h3>
+
+  <ul className="space-y-2.5 sm:space-y-3">
+    {[
+      "Subscriptions",
+      "Membership Plans",
+      "Business Partnerships",
+      "Career Opportunities",
+    ].map((item, index) => (
+      <li key={index}>
+        <span
+          className="text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-900 hover:translate-x-1 transition-all duration-300 inline-flex items-center gap-1 group justify-center sm:justify-start cursor-default"
+        >
+          <FaChevronRight
+            size={10}
+            className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-red-500"
+          />
+
+          {item}
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>
 
               {/* Publications - Mobile Centered */}
               <div className="text-center sm:text-left">
@@ -134,7 +138,7 @@
                   ))}
                 </ul>
 
-{/* Social Icons */}
+
 {/* Social Icons */}
 <div className="mt-6 sm:mt-8">
   <h4 className="font-serif text-gray-900 font-bold text-xl sm:text-2xl mb-4 sm:mb-5 text-center sm:text-left">
@@ -248,6 +252,8 @@
               </div>
             </div>
           </div>
+
+
 
           {/* Bottom Bar - Mobile Centered */}
           <div className="border-t border-gray-200 bg-gray-50">

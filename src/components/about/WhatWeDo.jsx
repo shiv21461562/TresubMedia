@@ -161,12 +161,31 @@ export default function WhatWeDo() {
           variants={fadeInUp}
           className="max-w-3xl mx-auto text-center"
         >
-          <motion.span
+          {/* Label */}
+          <motion.div
             variants={fadeInUp}
-            className="inline-flex items-center px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-600 text-[11px] font-semibold uppercase tracking-[0.2em]"
+            className="flex items-center justify-center gap-4 sm:gap-5"
           >
-            What We Do
-          </motion.span>
+            {/* Left Line */}
+            <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+
+            {/* Text */}
+            <span
+              className="
+      text-red-600
+      text-[11px] sm:text-xs
+      font-semibold
+      uppercase
+      tracking-[0.2em] sm:tracking-[0.24em]
+      whitespace-nowrap
+    "
+            >
+              What We Do
+            </span>
+
+            {/* Right Line */}
+            <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+          </motion.div>
 
           <motion.h2
             variants={fadeInUp}

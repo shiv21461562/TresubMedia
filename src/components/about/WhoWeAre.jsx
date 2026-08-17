@@ -26,12 +26,39 @@ export default function WhoWeAre() {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
           <motion.div variants={fadeInLeft} className="order-2 lg:order-1">
-            <motion.span
-              variants={fadeInUp}
-              className="flex w-fit mx-auto sm:mx-0 px-4 py-1.5 rounded-full bg-red-50 text-red-600 border border-red-400 text-xs font-semibold tracking-wide uppercase"
-            >
-              Who We Are
-            </motion.span>
+         {/* Label */}
+{/* Label */}
+<motion.div
+  variants={fadeInUp}
+  className="
+    flex
+    items-center
+    justify-center
+    sm:justify-start
+    gap-4
+    sm:gap-5
+  "
+>
+  {/* Left Line */}
+  <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+
+  {/* Text */}
+  <span
+    className="
+      text-red-600
+      text-[11px] sm:text-xs
+      font-semibold
+      uppercase
+      tracking-[0.2em] sm:tracking-[0.24em]
+      whitespace-nowrap
+    "
+  >
+    Who We Are
+  </span>
+
+  {/* Right Line */}
+  <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+</motion.div>
 
             <motion.h2
               variants={fadeInUp}
@@ -45,17 +72,27 @@ export default function WhoWeAre() {
               </span>
             </motion.h2>
 
-            <motion.p
-              variants={fadeInUp}
-              className="mt-6 text-base leading-7 text-gray-700 max-w-xl"
-            >
-              Tresub Media is the parent company behind Electrical Mirror,
-              Renewable Mirror and Construction Mirror — three media brands,
-              each dedicated to a specific industry — and ETES, PowerPax and
-              RePax India — three event platforms serving the electrical, power
-              and renewable energy sectors. Together, these brands and events
-              form one connected business ecosystem.
-            </motion.p>
+      <motion.p
+  variants={fadeInUp}
+  className="
+    mt-6
+    max-w-xl
+    text-left
+    text-[15px]
+    sm:text-base
+    font-normal
+    leading-7
+    text-gray-700
+    sm:font-normal
+  "
+>
+  Tresub Media is the parent company behind Electrical Mirror,
+  Renewable Mirror and Construction Mirror — three media brands,
+  each dedicated to a specific industry — and ETES, PowerPax and
+  RePax India — three event platforms serving the electrical, power
+  and renewable energy sectors. Together, these brands and events
+  form one connected business ecosystem.
+</motion.p>
           </motion.div>
 
           {/* Right Image */}

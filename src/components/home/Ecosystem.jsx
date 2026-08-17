@@ -60,6 +60,7 @@ function Ecosystem() {
       <div className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-blue-500/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
+
         {/* ================= HEADER ================= */}
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -68,16 +69,29 @@ function Ecosystem() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
-          {/* Label */}
-          <div className="mb-5 flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-red-600 shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-60" />
-                <span className="relative h-2 w-2 rounded-full bg-red-500" />
-              </span>
-              Our Ecosystem
-            </span>
-          </div>
+    {/* Label */}
+<div className="mb-5 flex items-center justify-center gap-5">
+  {/* Left Line */}
+  <span className="h-[2px] w-12 sm:w-16 bg-red-600" />
+
+  {/* Text */}
+  <span
+    className="
+      text-red-600
+      text-xs sm:text-sm
+      font-semibold
+      uppercase
+      tracking-[0.28em]
+      whitespace-nowrap
+    "
+  >
+    Our Ecosystem
+  </span>
+
+  {/* Right Line */}
+  <span className="h-[2px] w-12 sm:w-16 bg-red-600" />
+</div>
+
           {/* Heading */}
           <h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:px-0 sm:text-3xl lg:text-4xl">
             One Connected{" "}
@@ -122,18 +136,24 @@ function Ecosystem() {
                 border-gray-100
                 bg-white
                 p-6
+                text-center
                 shadow-sm
                 transition-all
                 duration-500
+
                 hover:border-[#07152f]
                 hover:bg-[#07152f]
                 hover:shadow-2xl
+
                 sm:p-7
+                sm:text-left
               "
             >
               <div className="relative z-10">
+
                 {/* Top */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-center sm:justify-between">
+
                   {/* Number */}
                   <motion.span
                     whileHover={{ scale: 1.1 }}
@@ -168,20 +188,25 @@ function Ecosystem() {
                 {/* Description */}
                 <p
                   className="
+                    mx-auto
                     mt-4
+                    max-w-sm
                     text-sm
                     leading-6
                     text-gray-600
                     transition-colors
                     duration-500
                     group-hover:text-gray-300
+
+                    sm:mx-0
                   "
                 >
                   {item.description}
                 </p>
 
                 {/* Bottom */}
-                <div className="mt-7 flex items-center justify-between"></div>
+                <div className="mt-7 flex items-center justify-center sm:justify-between"></div>
+
               </div>
             </motion.div>
           ))}

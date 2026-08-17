@@ -60,14 +60,33 @@ function WhyChoose() {
           transition={{ duration: 0.7 }}
           className="text-center max-w-3xl mx-auto"
         >
-          <span className="inline-block px-4 sm:px-5 py-1.5 sm:py-2 rounded-full border border-red-200 bg-red-50 text-red-600 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
-            WHY CHOOSE US
-          </span>
+          {/* Label */}
+          <div className="flex items-center justify-center gap-4 sm:gap-5">
+            {/* Left Line */}
+            <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
 
-         <h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl">
-  Why Millions Trust{" "}
-  <span className="font-extrabold text-red-600">Tresub Media</span>
-</h2>
+            {/* Text */}
+            <span
+              className="
+      text-red-600
+      text-xs sm:text-sm
+      font-semibold
+      uppercase
+      tracking-[0.24em] sm:tracking-[0.28em]
+      whitespace-nowrap
+    "
+            >
+              Why Choose Us
+            </span>
+
+            {/* Right Line */}
+            <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+          </div>
+
+          <h2 className="mx-auto mt-5 px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:mt-6 sm:px-0 sm:text-3xl lg:text-4xl">
+            Why Millions Trust{" "}
+            <span className="font-extrabold text-red-600">Tresub Media</span>
+          </h2>
 
           <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-slate-600 leading-6 sm:leading-8 max-w-2xl mx-auto px-2">
             We are committed to delivering fast, accurate and unbiased
@@ -105,7 +124,10 @@ function WhyChoose() {
 
                   <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-r from-red-500 to-red-700 flex items-center justify-center mb-4 sm:mb-5 lg:mb-6 mx-auto sm:mx-0 group-hover:rotate-6 group-hover:scale-105 transition-all duration-500 ease-out shadow-md group-hover:shadow-red-500/30">
                     <Icon size={24} className="text-white sm:hidden" />
-                    <Icon size={26} className="text-white hidden sm:block lg:hidden" />
+                    <Icon
+                      size={26}
+                      className="text-white hidden sm:block lg:hidden"
+                    />
                     <Icon size={30} className="text-white hidden lg:block" />
                   </div>
 

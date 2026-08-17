@@ -32,13 +32,37 @@ export default function Ecosystem() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
         {/* Header */}
-        <motion.span
-          variants={fadeInUp}
-          className="flex w-fit mx-auto justify-center px-4 py-1.5 rounded-full bg-red-50 text-red-600 border border-red-400 text-xs font-semibold tracking-wide uppercase"
-        >
-          The Bigger Picture
-        </motion.span>
+{/* Label */}
+<motion.div
+  variants={fadeInUp}
+  className="
+    flex
+    items-center
+    justify-center
+    gap-4
+    sm:gap-5
+  "
+>
+  {/* Left Line */}
+  <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
 
+  {/* Text */}
+  <span
+    className="
+      text-red-600
+      text-[11px] sm:text-xs
+      font-semibold
+      uppercase
+      tracking-[0.2em] sm:tracking-[0.24em]
+      whitespace-nowrap
+    "
+  >
+    The Bigger Picture
+  </span>
+
+  {/* Right Line */}
+  <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+</motion.div>
         <motion.h2
           variants={fadeInUp}
           className="mx-auto mt-4 max-w-2xl px-4 text-center font-[Poppins] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111827] sm:px-0 sm:text-3xl lg:text-4xl"

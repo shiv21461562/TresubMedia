@@ -76,11 +76,11 @@ export default function AboutHero() {
               className="w-full max-w-2xl object-contain rounded-2xl"
             />
 
-            <div className="absolute bottom-10 right-0 bg-white rounded-2xl shadow-xl px-5 py-4 border border-gray-100">
-              <p className="text-2xl font-bold text-gray-900">100+</p>
+         <div className="absolute bottom-3 right-0 sm:bottom-10 bg-white rounded-lg sm:rounded-2xl shadow-lg px-2 py-1.5 sm:px-5 sm:py-4 border border-gray-100">
+  <p className="text-sm sm:text-2xl font-bold text-gray-900">100+</p>
 
-              <p className="text-gray-600 text-sm">Daily Articles</p>
-            </div>
+  <p className="text-[9px] sm:text-sm text-gray-600">Daily Articles</p>
+</div>
           </motion.div>
         </div>
       </div>
