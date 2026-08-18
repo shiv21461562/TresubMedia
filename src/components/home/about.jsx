@@ -1,4 +1,4 @@
-import aboutImg from "../../assets/about.png";
+import aboutImg from "../../assets/about1.png";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";

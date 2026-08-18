@@ -12,9 +12,7 @@ function FinalCTA() {
           transition={{ duration: 0.7 }}
           className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-[#07152f] px-5 py-9 sm:px-12 lg:px-16 lg:py-14 text-white"
         >
-          {/* Decorative Glow */}
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-red-600/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-red-600/10 blur-3xl" />
+
 
           <div className="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
 

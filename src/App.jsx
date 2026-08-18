@@ -16,15 +16,14 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import BackToTop from "./components/common/BackToTop";
 
-import IntroLoader from "./components/common/IntroLoader";
+
 
 function App() {
   const [showIntro, setShowIntro] = useState(true);
 
   return (
     <BrowserRouter>
-      {/* Website Intro Loader */}
-      {showIntro && <IntroLoader onComplete={() => setShowIntro(false)} />}
+
 
       <ScrollToTop />
 
