@@ -1,29 +1,46 @@
+
 import { motion } from "framer-motion";
 
+import etesLogo from "../../assets/logo/etesevent.png";
+import powerpaxLogo from "../../assets/logo/powerpax.avif";
+import repaxLogo from "../../assets/logo/Repax.webp";
 function Events() {
-  const events = [
-    {
-      number: "01",
-      name: "ETES",
-      type: "Electrical & Power Event",
-      description:
-        "A platform bringing together the electrical and power industry for engagement, networking and business development.",
-    },
-    {
-      number: "02",
-      name: "PowerPax",
-      type: "Renewable Energy Expo",
-      description:
-        "A renewable energy expo connecting exhibitors, businesses and industry professionals.",
-    },
-    {
-      number: "03",
-      name: "RePax India",
-      type: "Renewable Energy Conference",
-      description:
-        "A renewable energy conference focused on knowledge exchange and industry dialogue.",
-    },
-  ];
+
+
+
+const events = [
+  {
+    number: "01",
+    name: "ETES",
+    logo: etesLogo,
+    type: "Electrical & Power Event",
+    description:
+      "A platform bringing together the electrical and power industry for engagement, networking and business development.",
+    website: "https://www.etesevent.com/",
+  },
+  {
+    number: "02",
+    name: "PowerPax",
+    logo: powerpaxLogo,
+    type: "Renewable Energy Expo",
+    description:
+      "A renewable energy expo connecting exhibitors, businesses and industry professionals.",
+    website: "https://powerpaxindia.com/",
+  },
+  {
+    number: "03",
+    name: "RePax India",
+    logo: repaxLogo,
+    type: "Renewable Energy Conference",
+    description:
+      "A renewable energy conference focused on knowledge exchange and industry dialogue.",
+    website: "https://repaxindia.com/",
+  },
+];
+
+
+
+
 
   return (
     <section className="relative overflow-hidden bg-white px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
@@ -201,19 +218,25 @@ function Events() {
                 </div>
 
                 {/* ================= EVENT NAME ================= */}
-                <h3
-                  className="
-                    mt-8
-                    text-3xl
-                    font-extrabold
-                    text-white
-                    transition-colors
-                    duration-500
-                    group-hover:text-[#07152f]
-                  "
-                >
-                  {event.name}
-                </h3>
+{/* ================= EVENT NAME ================= */}
+<div className="mt-8 flex h-16 items-center">
+  <img
+    src={event.logo}
+    alt={event.name}
+    className={`
+      object-contain
+      object-left
+      transition-transform
+      duration-500
+      group-hover:scale-[1.03]
+      ${
+        event.name === "ETES"
+          ? "max-h-14 max-w-[210px]"
+          : "max-h-20 max-w-[280px]"
+      }
+    `}
+  />
+</div>
 
                 {/* ================= TYPE ================= */}
                 <p
@@ -247,33 +270,37 @@ function Events() {
 
                 {/* ================= BUTTON ================= */}
                 <div className="mt-8">
-                  <motion.button
-                    type="button"
-                    whileHover={{
-                      scale: 1.04,
-                    }}
-                    whileTap={{
-                      scale: 0.97,
-                    }}
-                    className="
-                      rounded-full
-                      border
-                      border-white/20
-                      px-5
-                      py-2.5
-                      text-sm
-                      font-semibold
-                      text-white
-                      transition-all
-                      duration-300
-                      group-hover:border-[#07152f]/20
-                      group-hover:text-[#07152f]
-                      hover:bg-[#07152f]
-                      hover:text-white
-                    "
-                  >
-                    Explore Event →
-                  </motion.button>
+                <motion.a
+  href={event.website}
+  target="_blank"
+  rel="noopener noreferrer"
+  whileHover={{
+    scale: 1.04,
+  }}
+  whileTap={{
+    scale: 0.97,
+  }}
+  className="
+    inline-flex
+    items-center
+    rounded-full
+    border
+    border-white/20
+    px-5
+    py-2.5
+    text-sm
+    font-semibold
+    text-white
+    transition-all
+    duration-300
+    group-hover:border-[#07152f]/20
+    group-hover:text-[#07152f]
+    hover:bg-[#07152f]
+    hover:text-white
+  "
+>
+  Explore Event →
+</motion.a>
                 </div>
 
               </div>

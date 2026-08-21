@@ -34,6 +34,12 @@ function useReveal() {
 export default function ProductCard({ item, index }) {
   const [ref, visible] = useReveal();
 
+  const titleWords = item.title.split(" ");
+  const lastWord = titleWords[titleWords.length - 1]; // "Mirror"
+  const mainTitle = titleWords.slice(0, -1).join(" ");
+  const isRenewable = item.title.toLowerCase().includes("renewable");
+const accentColor = isRenewable ? "#2563EB" : "#E7000B";
+
   return (
     <div
       ref={ref}
@@ -116,16 +122,42 @@ export default function ProductCard({ item, index }) {
             text-xl
             sm:text-2xl
             font-bold
-            text-white
-            mb-2
-            sm:mb-3
-            group-hover:text-red-500
+            mb-1
+            sm:mb-2
             transition-colors
             duration-300
           "
         >
-          {item.title}
+          <span style={{ color: accentColor }}>{mainTitle}</span>{" "}
+          <span className="text-white">
+            {lastWord.split("").map((char, i) =>
+              i === 3 ? (
+                <span key={i} style={{ color: accentColor }}>
+                  {char}
+                </span>
+              ) : (
+                <span key={i}>{char}</span>
+              ),
+            )}
+          </span>
         </h2>
+
+        {/* ================= TAGLINE (optional) ================= */}
+
+        {item.tagline && (
+          <p
+            className="
+              text-xs
+              sm:text-sm
+              font-semibold
+              text-gray-400
+              mb-3
+              sm:mb-4
+            "
+          >
+            {item.tagline}
+          </p>
+        )}
 
         <p
           className="

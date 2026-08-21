@@ -1,14 +1,6 @@
 import { BookOpen, Laptop, Mail, Megaphone } from "lucide-react";
 
 export const products = [
-  {
-    title: "Renewable Mirror",
-    image: "/weblogo/RM.png",
-    description:
-      "India's leading renewable energy magazine covering Solar, Wind, Green Hydrogen, Battery Storage, EV, and Sustainability.",
-    website: "https://renewablemirror.com",
-    tag: "Renewable Energy",
-  },
 
   {
     title: "Electrical Mirror",
@@ -17,6 +9,15 @@ export const products = [
       "Latest updates from the Electrical, Power, Smart Grid, Automation and Energy sectors.",
     website: "https://electricalmirror.net",
     tag: "Power & Automation",
+  },
+
+    {
+    title: "Renewable Mirror",
+    image: "/weblogo/RM.png",
+    description:
+      "India's leading renewable energy magazine covering Solar, Wind, Green Hydrogen, Battery Storage, EV, and Sustainability.",
+    website: "https://renewablemirror.com",
+    tag: "Renewable Energy",
   },
 
   {
