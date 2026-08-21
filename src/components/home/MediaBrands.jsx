@@ -413,9 +413,9 @@ import cmSmallLogo from "../../assets/logo/cm.png";
 
 // ================= LONG LOGOS =================
 // Ye card ke neeche bade logos ke liye hain
-import emLogo from "../../assets/logo/EM Logo png.png";
-import rmLogo from "../../assets/logo/RM Logo large White.png";
-import cmLogo from "../../assets/logo/CM-LOGO FINAL large low.png";
+import emLogo from "../../assets/logo/EM Logo L.png";
+import rmLogo from "../../assets/logo/RM Logo vector.png";
+import cmLogo from "../../assets/logo/CM-LOGO PNG.png";
 
 function MediaBrands() {
   const brands = [
@@ -563,12 +563,12 @@ function MediaBrands() {
 
           {/* Heading */}
 
-          <h2 className="mt-5 font-[Poppins] text-[30px] font-bold leading-[1.12] tracking-[-0.035em] text-[#101827] sm:mt-6 sm:text-4xl md:text-5xl lg:text-[54px]">
-            One Connected{" "}
-            <span className="font-extrabold text-red-600">
-              Business Ecosystem
-            </span>
-          </h2>
+       <h2 className="mt-5 font-[Poppins] text-[26px] font-bold leading-[1.12] tracking-[-0.035em] text-[#101827] sm:mt-6 sm:text-3xl md:text-4xl lg:text-[40px]">
+  One Connected{" "}
+  <span className="font-extrabold text-red-600">
+    Business Ecosystem
+  </span>
+</h2>
 
           {/* Connector */}
 
