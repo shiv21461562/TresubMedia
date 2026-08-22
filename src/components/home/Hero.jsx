@@ -8,8 +8,8 @@ import magazine1 from "../../assets/magazine4.jpeg";
 import magazine2 from "../../assets/magazine1.jpeg";
 import magazine3 from "../../assets/magazine3.jpeg";
 import magazine4 from "../../assets/logo/Repax1.jpg";
-import powerpaxLogo from "../../assets/logo/powerpax1.png";
-import etesLogo from "../../assets/logo/etesevent1.png";
+import powerpaxLogo from "../../assets/logo/powerpax3.png";
+import etesLogo from "../../assets/logo/etesevent4.png";
 
 const magazines = [
   {
