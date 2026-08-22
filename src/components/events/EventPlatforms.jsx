@@ -116,30 +116,7 @@ export default function EventPlatforms() {
 
                   <div className="relative p-6 pb-0 flex items-center justify-between">
 
-                    <div
-                      className="
-                        w-12
-                        h-12
-                        rounded-xl
-                        bg-red-50
-                        group-hover:bg-white/10
-                        flex
-                        items-center
-                        justify-center
-                        transition-colors
-                        duration-300
-                      "
-                    >
-                      <Icon
-                        size={22}
-                        className="
-                          text-red-600
-                          group-hover:text-red-400
-                          transition-colors
-                          duration-300
-                        "
-                      />
-                    </div>
+              
 
                     <span
                       className="

@@ -6,14 +6,16 @@ import Events from "../components/home/Events";
 import WhatWeDo from "../components/home/WhatWeDo";
 import WhyChoose from "../components/home/WhyChoose";
 import BusinessOpportunities from "../components/home/BusinessOpportunities";
-import CTA from "../components/home/CTA";
+// import CTA from "../components/home/CTA";
 import WhyTresubMedia from "../components/home/WhyTresubMedia";
+// import WebsiteSlider from "../components/home/WebsiteSlider";
 
 function Home() {
   return (
     <>
       <Hero />
 
+      {/* <WebsiteSlider /> */}
       <About />
 
       <Ecosystem />
@@ -21,7 +23,7 @@ function Home() {
       <MediaBrands />
 
       <Events />
-      <WhyTresubMedia/>
+      <WhyTresubMedia />
 
       <WhatWeDo />
 
@@ -29,7 +31,7 @@ function Home() {
 
       <BusinessOpportunities />
 
-      <CTA />
+      {/* <CTA /> */}
     </>
   );
 }

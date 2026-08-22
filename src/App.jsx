@@ -16,6 +16,8 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import BackToTop from "./components/common/BackToTop";
 
+import MagazineCard from "./components/magazine/MagazineCard";
+
 
 
 function App() {
@@ -38,6 +40,8 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+
+        <Route path="/monthly-magazine" element={<MagazineCard />} />
       </Routes>
 
       <Footer />

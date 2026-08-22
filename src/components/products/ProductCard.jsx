@@ -1,25 +1,6 @@
-
-
-
-
-
-
-
-
-
 import { useEffect, useRef, useState } from "react";
 
 import VoiceBot from "../common/VoiceBot";
-
-import emLogo from "../../assets/logo/EM Logo png.png";
-import rmLogo from "../../assets/logo/RM Logo large White.png";
-import cmLogo from "../../assets/logo/CM-LOGO FINAL large low.png";
-
-
-// import emLogo from "../../assets/logo/EM Logo L.png";
-// import rmLogo from "../../assets/logo/RM Logo vector.png";
-// import cmLogo from "../../assets/logo/CM-LOGO PNG.png";
-
 
 function useReveal() {
   const ref = useRef(null);
@@ -52,15 +33,6 @@ function useReveal() {
 
 export default function ProductCard({ item, index }) {
   const [ref, visible] = useReveal();
-
-  // Select logo according to product title
-  const productLogo = item.title.toLowerCase().includes("electrical")
-    ? emLogo
-    : item.title.toLowerCase().includes("renewable")
-      ? rmLogo
-      : item.title.toLowerCase().includes("construction")
-        ? cmLogo
-        : item.image;
 
   return (
     <div
@@ -140,7 +112,7 @@ export default function ProductCard({ item, index }) {
 
       <div className="p-5 sm:p-7 relative z-10 text-center sm:text-left">
 
-        {/* ================= PRODUCT LOGO ================= */}
+        {/* ================= PRODUCT NAME ================= */}
 
         <h2
           className="
@@ -151,20 +123,13 @@ export default function ProductCard({ item, index }) {
             justify-center
             sm:justify-start
             min-h-[48px]
+            text-xl
+            sm:text-2xl
+            font-bold
+            text-white
           "
         >
-          <img
-            src={productLogo}
-            alt={item.title}
-            className="
-              h-10
-              sm:h-12
-              w-auto
-              max-w-[260px]
-              object-contain
-              object-left
-            "
-          />
+          {item.title}
         </h2>
 
         {/* ================= TAGLINE ================= */}

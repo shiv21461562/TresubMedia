@@ -45,20 +45,29 @@ export default function MediaAdvertising() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {mediaOfferings.map((offer, index) => {
-            const Icon = offer.icon;
-
             return (
               <Reveal key={index} delay={(index % 3) * 100}>
-                <div className="bg-white border border-slate-200 rounded-xl p-6 hover:border-red-600 hover:-translate-y-1 transition-all duration-300 h-full">
-                  <Icon size={20} className="text-red-600 mb-4" />
+                <div className="group relative bg-white border border-slate-200 rounded-xl overflow-hidden hover:border-red-600 hover:-translate-y-1 transition-all duration-300 h-full">
+                  {/* Dark background sweep, left to right on hover */}
+                  <div
+                    className="
+                      absolute inset-0
+                      bg-gradient-to-br from-[#07111f] via-[#0a1a2e] to-[#07111f]
+                      origin-left scale-x-0
+                      transition-transform duration-500 ease-out
+                      group-hover:scale-x-100
+                    "
+                  />
 
-                  <h3 className="font-bold text-slate-900 text-base sm:text-lg">
-                    {offer.title}
-                  </h3>
+                  <div className="relative z-10 p-6">
+                    <h3 className="font-bold text-slate-900 text-base sm:text-lg transition-colors duration-500 group-hover:text-white">
+                      {offer.title}
+                    </h3>
 
-                  <p className="text-slate-500 text-xs sm:text-sm mt-2 leading-6">
-                    {offer.text}
-                  </p>
+                    <p className="text-slate-500 text-xs sm:text-sm mt-2 leading-6 transition-colors duration-500 group-hover:text-gray-300">
+                      {offer.text}
+                    </p>
+                  </div>
                 </div>
               </Reveal>
             );

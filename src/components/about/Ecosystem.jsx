@@ -239,10 +239,7 @@ export default function Ecosystem() {
           >
             <div className="flex items-center gap-2">
 
-              <Sparkles
-                size={18}
-                className="text-red-500"
-              />
+           
 
               <h3 className="text-xl font-bold text-white">
                 Why Tresub Media

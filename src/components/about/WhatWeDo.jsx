@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Newspaper, Globe2 } from "lucide-react";
 
@@ -30,112 +29,46 @@ const staggerContainer = {
   },
 };
 
-// ================= FLIP CARD =================
+// ================= HOVER CARD =================
 
-function FlipCard({ icon, title, channel, description }) {
-  const [isFlipped, setIsFlipped] = useState(false);
-
+function HoverCard({ icon, title, channel, description }) {
   return (
-    <motion.div
-      variants={fadeInUp}
-      className="h-[320px] perspective-1000 cursor-pointer"
-      onMouseEnter={() => setIsFlipped(true)}
-      onMouseLeave={() => setIsFlipped(false)}
-    >
-      <motion.div
-        className="relative w-full h-full transition-all duration-700 transform-style-3d"
-        animate={{
-          rotateY: isFlipped ? 180 : 0,
-        }}
-        transition={{
-          duration: 0.7,
-          ease: [0.34, 1.56, 0.64, 1],
-          type: "spring",
-          stiffness: 200,
-          damping: 20,
-        }}
-      >
-        {/* ================= FRONT SIDE ================= */}
+    <motion.div variants={fadeInUp} className="h-[320px]">
+      <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-white">
+        {/* Dark background sweep, left to right on hover */}
+        <div
+          className="
+            absolute inset-0
+            bg-gradient-to-br from-[#07111f] via-[#0a1a2e] to-[#07111f]
+            origin-left scale-x-0
+            transition-transform duration-500 ease-out
+            group-hover:scale-x-100
+          "
+        />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-white p-6 text-center [backface-visibility:hidden]">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50">
+        {/* Content */}
+        <div className="relative z-10 flex h-full flex-col items-center justify-center p-6 text-center">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 transition-colors duration-500 group-hover:bg-red-500/10 group-hover:border group-hover:border-red-500/20">
             {icon}
           </div>
 
-          <span className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-red-600">
-            {channel}
-          </span>
+          {channel && (
+            <span className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-red-600">
+              {channel}
+            </span>
+          )}
 
-          <h3 className="font-[Poppins] text-2xl font-semibold leading-tight tracking-[-0.02em] text-[#111827]">
+          <h3 className="font-[Poppins] text-2xl font-semibold leading-tight tracking-[-0.02em] text-[#111827] transition-colors duration-500 group-hover:text-white">
             {title}
           </h3>
 
-          <p className="mt-3 max-w-sm font-[Poppins] text-sm leading-6 text-gray-600">
+          <div className="mt-3 h-0.5 w-12 bg-red-500 transition-colors duration-500" />
+
+          <p className="mt-3 max-w-sm font-[Poppins] text-sm leading-6 text-gray-600 transition-colors duration-500 group-hover:text-gray-300">
             {description}
           </p>
-
-          <button
-            type="button"
-            className="mt-5 inline-flex items-center justify-center rounded-full bg-red-600 px-6 py-2.5 font-[Poppins] text-sm font-semibold text-white transition hover:bg-red-700"
-          >
-            Learn More
-          </button>
         </div>
-
-        {/* ================= BACK SIDE ================= */}
-
-        <div
-          className="
-            absolute
-            w-full
-            h-full
-            rounded-2xl
-            bg-gradient-to-br
-            from-[#07111f]
-            via-[#0a1a2e]
-            to-[#07111f]
-            p-7
-            shadow-2xl
-            backface-hidden
-            rotate-y-180
-            overflow-hidden
-            border
-            border-red-500/20
-          "
-        >
-          {/* Animated background elements */}
-
-          <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-red-600/5 blur-3xl"></div>
-
-          <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-red-600/5 blur-3xl"></div>
-
-          <div className="flex flex-col h-full items-center justify-center text-center relative z-10">
-            {/* Icon */}
-
-            <div className="w-20 h-20 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5 relative">
-              <div className="absolute inset-0 rounded-full bg-red-500/20 blur-xl animate-pulse"></div>
-
-              <div className="relative z-10">{icon}</div>
-            </div>
-
-            {/* Title */}
-
-            <h3 className="text-2xl font-bold text-white mb-2">{title}</h3>
-
-            {/* Divider */}
-
-            <div className="w-12 h-0.5 bg-red-500 mb-4"></div>
-
-            {/* Description */}
-
-            <p className="text-sm text-gray-300 leading-relaxed">
-              {description}
-            </p>
-
-            <p className="mt-3 text-xs text-gray-500">Flip to explore</p>
-          </div>
-        </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -232,7 +165,7 @@ export default function WhatWeDo() {
           {/* ================= MEDIA ================= */}
 
           <div className="rounded-2xl border border-red-300 overflow-hidden">
-            <FlipCard
+            <HoverCard
               icon={<Newspaper size={22} className="text-red-600" />}
               title="Media"
               description="Build an ongoing presence through credible, specialised media platforms that keep your brand visible and connected with the right industry audience."
@@ -242,7 +175,7 @@ export default function WhatWeDo() {
           {/* ================= EVENTS ================= */}
 
           <div className="rounded-2xl border border-red-300 overflow-hidden">
-            <FlipCard
+            <HoverCard
               icon={<Globe2 size={22} className="text-red-600" />}
               title="Events"
               description="Create direct, in-person business engagement through industry-focused events built for networking, knowledge exchange and meaningful business relationships."
