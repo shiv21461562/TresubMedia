@@ -21,15 +21,12 @@ function BackToTop() {
     };
   }, []);
 
-  // Smooth & slow scroll to top
   const scrollToTop = () => {
-    // 👇 Increase this value for slower scrolling
     const duration = 2000;
 
     const startPosition = window.scrollY;
     const startTime = performance.now();
 
-    // Smooth ease-in-out
     const easeInOutCubic = (t) => {
       return t < 0.5
         ? 4 * t * t * t
@@ -38,15 +35,10 @@ function BackToTop() {
 
     const animateScroll = (currentTime) => {
       const elapsed = currentTime - startTime;
-
       const progress = Math.min(elapsed / duration, 1);
-
       const eased = easeInOutCubic(progress);
 
-      window.scrollTo(
-        0,
-        startPosition * (1 - eased)
-      );
+      window.scrollTo(0, startPosition * (1 - eased));
 
       if (progress < 1) {
         animationRef.current =
@@ -56,7 +48,6 @@ function BackToTop() {
       }
     };
 
-    // Cancel previous animation
     if (animationRef.current) {
       cancelAnimationFrame(animationRef.current);
     }
@@ -73,8 +64,10 @@ function BackToTop() {
       title="Back to top"
       className={`
         fixed
-        bottom-6
-        left-6
+        bottom-5
+        left-4
+        sm:bottom-6
+        sm:left-6
         z-[9999]
 
         flex
@@ -87,22 +80,22 @@ function BackToTop() {
         bg-red-500
         text-white
 
-        border
-        border-white/20
-        shadow-lg
+        border-0
+        outline-none
+        ring-0
 
-        transition-all
+        shadow-[0_4px_12px_rgba(0,0,0,0.18)]
+
+        transition-[opacity,transform,background-color]
         duration-300
         ease-out
 
         hover:-translate-y-1
         hover:bg-red-600
-        hover:shadow-xl
 
         focus:outline-none
-        focus:ring-2
-        focus:ring-red-400
-        focus:ring-offset-2
+        focus:ring-0
+        focus:ring-offset-0
 
         ${
           isVisible

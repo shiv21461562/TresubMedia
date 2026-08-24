@@ -13,13 +13,12 @@ const WhatsAppIcon = ({ className }) => (
 );
 
 const MESSAGE = "Hi there! Need any help? 👋";
-const TYPE_SPEED = 45; // ms per character
-const HOLD_AFTER_TYPING = 1500; // ms popup stays after text finishes
+const TYPE_SPEED = 45;
+const HOLD_AFTER_TYPING = 1500;
 
 const WhatsAppButton = () => {
   const phoneNumber = "919876543210";
 
-  const [isHovered, setIsHovered] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [typedText, setTypedText] = useState("");
   const [isTypingDone, setIsTypingDone] = useState(false);
@@ -28,106 +27,167 @@ const WhatsAppButton = () => {
   const closeTimeoutRef = useRef(null);
 
   const clearTimers = () => {
-    if (typeTimeoutRef.current) clearTimeout(typeTimeoutRef.current);
-    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    if (typeTimeoutRef.current) {
+      clearTimeout(typeTimeoutRef.current);
+    }
+
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+    }
   };
 
   const handleMouseEnter = () => {
     clearTimers();
-    setIsHovered(true);
     setShowPopup(true);
     setTypedText("");
     setIsTypingDone(false);
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
     clearTimers();
     setShowPopup(false);
     setIsTypingDone(false);
   };
 
-  // Typewriter effect — runs while popup is open
   useEffect(() => {
     if (!showPopup) return;
 
     if (typedText.length < MESSAGE.length) {
       typeTimeoutRef.current = setTimeout(() => {
-        setTypedText(MESSAGE.slice(0, typedText.length + 1));
+        setTypedText(
+          MESSAGE.slice(0, typedText.length + 1)
+        );
       }, TYPE_SPEED);
     } else {
       setIsTypingDone(true);
     }
 
-    return () => clearTimeout(typeTimeoutRef.current);
+    return () => {
+      clearTimeout(typeTimeoutRef.current);
+    };
   }, [showPopup, typedText]);
 
-  // Auto-close once typing is done, regardless of hover state
   useEffect(() => {
-    if (isTypingDone) {
-      closeTimeoutRef.current = setTimeout(() => {
-        setShowPopup(false);
-      }, HOLD_AFTER_TYPING);
-    }
-    return () => clearTimeout(closeTimeoutRef.current);
+    if (!isTypingDone) return;
+
+    closeTimeoutRef.current = setTimeout(() => {
+      setShowPopup(false);
+    }, HOLD_AFTER_TYPING);
+
+    return () => {
+      clearTimeout(closeTimeoutRef.current);
+    };
   }, [isTypingDone]);
 
-  useEffect(() => clearTimers, []);
+  useEffect(() => {
+    return () => {
+      clearTimers();
+    };
+  }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9999] flex items-center gap-3">
-      {/* Typewriter popup */}
+    <div
+      className="
+        fixed
+        right-4
+        bottom-2
+        sm:right-5
+        sm:bottom-5
+        z-[9999]
+        flex
+        items-center
+        gap-3
+      "
+    >
+      {/* Popup */}
       <div
         className={`
-          relative max-w-[240px]
-          rounded-2xl rounded-br-sm
+          relative
+          max-w-[240px]
+          rounded-2xl
+          rounded-br-sm
           bg-white
-          px-4 py-3
-          shadow-xl
-          text-sm text-gray-800
-          transition-all duration-300 ease-out
-          ${showPopup ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-2 scale-95 pointer-events-none"}
+          px-4
+          py-3
+          text-sm
+          text-gray-800
+          shadow-[0_4px_14px_rgba(0,0,0,0.15)]
+          transition-all
+          duration-300
+          ease-out
+          ${
+            showPopup
+              ? "translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none translate-y-2 scale-95 opacity-0"
+          }
         `}
       >
         <span>{typedText}</span>
+
         <span
-          className={`inline-block w-[2px] h-4 align-middle ml-0.5 bg-gray-500 ${
-            isTypingDone ? "opacity-0" : "animate-pulse"
-          }`}
+          className={`
+            ml-0.5
+            inline-block
+            h-4
+            w-[2px]
+            align-middle
+            bg-gray-500
+            ${
+              isTypingDone
+                ? "opacity-0"
+                : "animate-pulse"
+            }
+          `}
         />
-        {/* little tail */}
-        <span className="absolute -bottom-1.5 right-4 w-3 h-3 bg-white rotate-45 rounded-[2px]" />
+
+        <span
+          className="
+            absolute
+            -bottom-1.5
+            right-4
+            h-3
+            w-3
+            rotate-45
+            rounded-[2px]
+            bg-white
+          "
+        />
       </div>
 
-      {/* WhatsApp button */}
+      {/* WhatsApp Button */}
       <a
         href={`https://wa.me/${phoneNumber}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="relative group"
+        aria-label="Chat on WhatsApp"
+        className="
+          group
+          block
+          h-16
+          w-16
+        "
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        {/* Ripple */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-ping"></span>
-
-        {/* Button */}
-        <div
+        <span
           className="
-            relative
-            w-16 h-16
+            flex
+            h-16
+            w-16
+            items-center
+            justify-center
             rounded-full
             bg-[#25D366]
-            flex items-center justify-center
-            shadow-xl
-            transition-all
+            text-white
+            shadow-[0_5px_15px_rgba(0,0,0,0.18)]
+            transition-transform
             duration-300
+            ease-out
             group-hover:scale-110
-            group-hover:shadow-[0_0_30px_rgba(37,211,102,0.7)]
           "
         >
-          <WhatsAppIcon className="text-white w-8 h-8" />
-        </div>
+          <WhatsAppIcon className="h-8 w-8" />
+        </span>
       </a>
     </div>
   );
