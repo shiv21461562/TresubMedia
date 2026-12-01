@@ -17,7 +17,7 @@ const TYPE_SPEED = 45;
 const HOLD_AFTER_TYPING = 1500;
 
 const WhatsAppButton = () => {
-  const phoneNumber = "919876543210";
+  const phoneNumber = "919873168426";
 
   const [showPopup, setShowPopup] = useState(false);
   const [typedText, setTypedText] = useState("");

@@ -1,7 +1,7 @@
 
 
 import { useState } from "react";
-import heroBg from "../../assets/heroBG4.png";
+import heroBg from "../../assets/heroBG7.png";
 
 // Magazine cover images
 import magazine1 from "../../assets/magazine4.jpeg";
@@ -10,6 +10,8 @@ import magazine3 from "../../assets/magazine3.jpeg";
 import magazine4 from "../../assets/logo/Repax1.jpg";
 import powerpaxLogo from "../../assets/logo/powerpax3.png";
 import etesLogo from "../../assets/logo/etesevent4.png";
+
+import RepaxPopup from "../common/RepaxPopup";
 
 const magazines = [
   {
@@ -61,6 +63,7 @@ function Hero() {
 
   return (
     <>
+       <RepaxPopup />
       <style>{`
         @keyframes tresub-marquee {
           0% { transform: translateX(0); }
