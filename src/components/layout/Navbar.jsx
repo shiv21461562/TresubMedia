@@ -7,15 +7,13 @@ const navLinks = [
   { name: "HOME", path: "/" },
   { name: "ABOUT", path: "/about" },
   { name: "Brands", path: "/product" },
-    { name: "Events", path: "/events" },
-
+  { name: "Events", path: "/events" },
   { name: "CONTACT", path: "/contact" },
 ];
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const [hovered, setHovered] = useState(null);
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-white shadow-sm">
@@ -37,24 +35,12 @@ function Navbar() {
           <nav className="hidden md:flex items-center justify-center gap-1 justify-self-center">
             {navLinks.slice(0, -1).map((item) => {
               const isActive = location.pathname === item.path;
-              const isHovered = hovered === item.name;
               return (
                 <Link
                   key={item.name}
                   to={item.path}
-                  onMouseEnter={() => setHovered(item.name)}
-                  onMouseLeave={() => setHovered(null)}
                   className="relative px-4 py-2 mx-0.5 group/link"
                 >
-                  {/* Pill background on hover */}
-                  <span
-                    className={`absolute inset-0 rounded-full bg-gray-100 transition-all duration-300 ease-out ${
-                      isHovered && !isActive
-                        ? "opacity-100 scale-100"
-                        : "opacity-0 scale-90"
-                    }`}
-                  />
-
                   <span
                     className={`relative z-10 text-[12px] uppercase tracking-[0.08em] font-bold font-['Poppins',sans-serif] transition-colors duration-300 ${
                       isActive
@@ -79,18 +65,16 @@ function Navbar() {
           </nav>
 
           {/* Contact Button - Right Side */}
-       <div className="hidden md:flex items-center justify-end justify-self-end overflow-visible">
-  <Link
-    to="/contact"
-    className="relative inline-block group overflow-visible"
-  >
-    <button
-      className="relative px-7 py-2.5 bg-gradient-to-r from-red-600 to-red-700 text-white text-[12px] uppercase tracking-[0.08em] font-bold font-['Poppins',sans-serif] rounded-xl shadow-lg shadow-red-600/20 transition-all duration-300 hover:scale-105 cursor-pointer flex items-center gap-2"
-    >
-      <span>Contact</span>
-    </button>
-  </Link>
-</div>
+          <div className="hidden md:flex items-center justify-end justify-self-end overflow-visible">
+            <Link
+              to="/contact"
+              className="relative inline-block group overflow-visible"
+            >
+              <button className="relative px-7 py-2.5 bg-gradient-to-r from-red-600 to-red-700 text-white text-[12px] uppercase tracking-[0.08em] font-bold font-['Poppins',sans-serif] rounded-xl shadow-lg shadow-red-600/20 transition-all duration-300 hover:scale-105 cursor-pointer flex items-center gap-2">
+                <span>Contact</span>
+              </button>
+            </Link>
+          </div>
 
           {/* Mobile Button */}
           <button

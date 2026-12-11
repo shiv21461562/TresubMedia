@@ -1,217 +1,500 @@
-import { motion } from "framer-motion";
-import { Newspaper, Globe2 } from "lucide-react";
 
-const fadeInUp = {
-  hidden: {
-    opacity: 0,
-    y: 60,
-  },
+import { motion } from "framer-motion";
+import {
+  Newspaper,
+  CalendarDays,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Sparkles
+} from "lucide-react";
+
+// ================= ANIMATIONS =================
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.7,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
 };
 
-const staggerContainer = {
-  hidden: {
-    opacity: 0,
-  },
+const stagger = {
+  hidden: {},
   visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
+    transition: { staggerChildren: 0.12 }
+  }
 };
 
-// ================= HOVER CARD =================
+// ================= SERVICE CARD =================
 
-function HoverCard({ icon, title, channel, description }) {
+function ServiceCard({
+  icon: Icon,
+  number,
+  category,
+  title,
+  description,
+  href
+}) {
   return (
-    <motion.div variants={fadeInUp} className="h-[320px]">
-      <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-white">
-        {/* Dark background sweep, left to right on hover */}
-        <div
-          className="
-            absolute inset-0
-            bg-gradient-to-br from-[#07111f] via-[#0a1a2e] to-[#07111f]
-            origin-left scale-x-0
-            transition-transform duration-500 ease-out
-            group-hover:scale-x-100
-          "
-        />
+    <motion.a
+      href={href}
+      variants={fadeUp}
+      whileHover={{ y: -4 }}
+      className="group relative flex min-w-0
+      min-h-[235px] flex-col overflow-hidden
+      rounded-[18px] border border-[#E50914]/70
+      bg-gradient-to-br from-[#1B293D] to-[#172536]
+      p-5
+      shadow-[0_10px_25px_rgba(0,0,0,0.12)]
+      transition-all duration-300
+      hover:shadow-[0_15px_30px_rgba(229,9,20,0.10)]"
+    >
 
-        {/* Content */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-center p-6 text-center">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 transition-colors duration-500 group-hover:bg-red-500/10 group-hover:border group-hover:border-red-500/20">
-            {icon}
+      {/* Subtle permanent glow */}
+      <div className="pointer-events-none absolute
+      -right-16 -top-16 h-36 w-36 rounded-full
+      bg-[#E50914]/[0.07] blur-[60px]" />
+
+      <div className="relative z-10 flex h-full flex-col">
+
+        {/* Icon and number */}
+        <div className="flex items-center justify-between">
+
+          <div className="flex h-12 w-12
+          items-center justify-center rounded-[14px]
+          border border-[#E50914] bg-[#E50914]
+          text-white shadow-[0_7px_18px_rgba(229,9,20,0.20)]
+          transition-transform duration-300
+          group-hover:scale-105">
+
+            <Icon size={23} strokeWidth={1.9} />
+
           </div>
 
-          {channel && (
-            <span className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-red-600">
-              {channel}
-            </span>
-          )}
+          <span className="text-[11px] font-semibold
+          tracking-[0.18em] text-white/45">
+            {number}
+          </span>
 
-          <h3 className="font-[Poppins] text-2xl font-semibold leading-tight tracking-[-0.02em] text-[#111827] transition-colors duration-500 group-hover:text-white">
+        </div>
+
+        {/* Card content */}
+        <div className="mt-5">
+
+          <p className="text-[10px] font-bold
+          uppercase tracking-[0.20em]
+          text-[#E50914]">
+            {category}
+          </p>
+
+          <h3 className="mt-2.5 text-[18px]
+          font-semibold leading-[1.35]
+          tracking-[-0.025em] text-white">
             {title}
           </h3>
 
-          <div className="mt-3 h-0.5 w-12 bg-red-500 transition-colors duration-500" />
-
-          <p className="mt-3 max-w-sm font-[Poppins] text-sm leading-6 text-gray-600 transition-colors duration-500 group-hover:text-gray-300">
+          <p className="mt-2.5 text-[12px]
+          leading-[1.8] text-[#C0CBD8]">
             {description}
           </p>
+
         </div>
+
+        {/* Explore footer */}
+        <div className="mt-auto flex items-center
+        justify-between border-t border-white/[0.12]
+        pt-3.5 mt-5">
+
+          <span className="text-[12px]
+          font-semibold text-white">
+            Explore More
+          </span>
+
+          <span className="flex h-9 w-9
+          items-center justify-center rounded-full
+          bg-[#E50914] text-white
+          shadow-[0_5px_15px_rgba(229,9,20,0.18)]
+          transition-transform duration-300
+          group-hover:translate-x-1">
+
+            <ArrowUpRight size={18} />
+
+          </span>
+
+        </div>
+
       </div>
-    </motion.div>
+
+      {/* Bottom accent */}
+      <div className="absolute bottom-0 left-0
+      h-[3px] w-full bg-[#E50914]" />
+
+    </motion.a>
   );
 }
 
-// ================= WHAT WE DO =================
+// ================= MAIN SECTION =================
 
 export default function WhatWeDo() {
+
   return (
-    <motion.section
-      initial="hidden"
-      whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.2,
-      }}
-      variants={fadeInUp}
-      className="relative py-20 bg-white overflow-hidden"
+
+    <section
+      id="what-we-do"
+      className="relative overflow-hidden
+      bg-white px-5 py-10
+      sm:px-8 sm:py-12
+      lg:px-10 lg:py-14"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* ================= HEADING ================= */}
+
+      {/* Compact container */}
+      <div className="mx-auto max-w-[1280px]">
 
         <motion.div
-          variants={fadeInUp}
-          className="max-w-3xl mx-auto text-center"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.75 }}
+          className="relative overflow-hidden
+          rounded-[22px] border border-[#1D2B3D]
+          bg-[#07111F]
+          px-6 py-7
+          shadow-[0_20px_50px_rgba(7,17,31,0.13)]
+          sm:px-8 sm:py-9
+          lg:px-9 lg:py-9
+          xl:px-10 xl:py-10"
         >
-          {/* Label */}
-          <motion.div
-            variants={fadeInUp}
-            className="flex items-center justify-center gap-4 sm:gap-5"
-          >
-            {/* Left Line */}
-            <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
 
-            {/* Text */}
-            <span
-              className="
-      text-red-600
-      text-[11px] sm:text-xs
-      font-semibold
-      uppercase
-      tracking-[0.2em] sm:tracking-[0.24em]
-      whitespace-nowrap
-    "
+          {/* Background decoration */}
+          <div className="pointer-events-none absolute
+          -right-36 -top-36 h-[380px] w-[380px]
+          rounded-full border border-white/[0.045]" />
+
+          <div className="pointer-events-none absolute
+          -left-40 bottom-0 h-[260px] w-[260px]
+          rounded-full bg-[#E50914]/[0.045]
+          blur-[100px]" />
+
+          {/* ================= LEFT + RIGHT ================= */}
+
+          <div className="relative z-10 grid
+          items-center gap-8
+          lg:grid-cols-[0.95fr_1.05fr]
+          lg:gap-8 xl:gap-10">
+
+            {/* ================= LEFT CONTENT ================= */}
+
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="min-w-0"
             >
-              What We Do
-            </span>
 
-            {/* Right Line */}
-            <span className="h-[2px] w-10 sm:w-16 bg-red-600" />
+              {/* Label */}
+              <motion.div
+                variants={fadeUp}
+                className="mb-5 flex items-center gap-3"
+              >
+
+                <span className="h-[2px] w-8 bg-[#E50914]" />
+
+                <span className="text-[10px]
+                font-bold uppercase tracking-[0.22em]
+                text-[#E50914]">
+                  What We Do
+                </span>
+
+                <span className="h-[2px] w-8 bg-[#E50914]" />
+
+              </motion.div>
+
+              {/* Main heading */}
+              <motion.p
+                variants={fadeUp}
+                className="font-[Poppins]
+                text-[35px] font-semibold
+                leading-[1.16] tracking-[-0.045em]
+                text-white sm:text-[42px]
+                xl:text-[46px]"
+              >
+
+                Building Visibility.
+
+                <span className="mt-1 block
+                text-[#E50914]">
+                  Creating Connections.
+                </span>
+
+              </motion.p>
+
+              {/* Red accent */}
+              <motion.div
+                variants={fadeUp}
+                className="mt-5 h-[3px] w-14
+                rounded-full bg-[#E50914]"
+              />
+
+              {/* Description */}
+              <motion.p
+                variants={fadeUp}
+                className="mt-5 max-w-[550px]
+                text-[13px] leading-[1.9]
+                text-[#C0CBD8] sm:text-[14px]"
+              >
+
+                We help industry businesses build visibility
+                and business relationships through two
+                complementary channels: media, which builds
+                ongoing presence and credibility, and events,
+                which create direct, in-person business engagement.
+
+              </motion.p>
+
+              <motion.p
+                variants={fadeUp}
+                className="mt-3 max-w-[530px]
+                text-[12px] leading-[1.9]
+                text-[#9DADBF] sm:text-[13px]"
+              >
+
+                Both are designed around the specific needs
+                of the electrical, renewable energy and
+                construction industries.
+
+              </motion.p>
+
+              {/* ================= CTA BUTTONS ================= */}
+
+              <motion.div
+                variants={fadeUp}
+                className="mt-6 flex flex-wrap gap-3"
+              >
+
+                {/* Primary CTA */}
+              {/* Primary CTA */}
+<a
+  href="#media"
+  className="group inline-flex h-[47px]
+  items-center gap-3 rounded-[25px]
+  border border-white/20
+  bg-white/[0.04] px-4
+  text-[12px] font-semibold text-white
+  transition-all duration-300
+  hover:-translate-y-1
+  hover:border-[#E50914]/70
+  hover:bg-white/[0.08]"
+>
+  Explore Our Media
+
+</a>
+
+                {/* Secondary CTA */}
+                <a
+                  href="#events"
+                  className="group inline-flex h-[47px]
+                  items-center gap-3 rounded-[25px]
+                  border border-white/20
+                  bg-white/[0.04] px-4
+                  text-[12px] font-semibold text-white
+                  transition-all duration-300
+                  hover:-translate-y-1
+                  hover:border-[#E50914]/70
+                  hover:bg-white/[0.08]"
+                >
+
+                  Discover Events
+
+               
+
+                </a>
+
+              </motion.div>
+
+              {/* Trust points */}
+              <motion.div
+                variants={fadeUp}
+                className="mt-6 flex flex-wrap
+                gap-x-5 gap-y-3
+                border-t border-white/10 pt-4"
+              >
+
+                <span className="flex items-center
+                gap-2 text-[11px] text-[#C0CBD8]">
+
+                  <CheckCircle2
+                    size={14}
+                    className="text-[#E50914]"
+                  />
+
+                  Industry-focused Media
+
+                </span>
+
+                <span className="flex items-center
+                gap-2 text-[11px] text-[#C0CBD8]">
+
+                  <CheckCircle2
+                    size={14}
+                    className="text-[#E50914]"
+                  />
+
+                  Business Networking
+
+                </span>
+
+              </motion.div>
+
+            </motion.div>
+
+            {/* ================= RIGHT PANEL ================= */}
+
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="relative min-w-0
+              rounded-[20px]
+              border border-white/[0.09]
+              bg-[#101C2B] p-4
+              shadow-[0_15px_35px_rgba(0,0,0,0.15)]
+              sm:p-5 lg:p-5"
+            >
+
+              {/* Panel heading */}
+              <motion.div
+                variants={fadeUp}
+                className="mb-5 flex items-center
+                justify-between gap-3"
+              >
+
+                <div>
+
+                  <p className="text-[10px]
+                  font-bold uppercase
+                  tracking-[0.20em] text-[#AEBBCB]">
+                    What We Offer
+                  </p>
+
+                  <h3 className="mt-1.5 text-lg
+                  font-semibold text-white">
+                    Our Core Channels
+                  </h3>
+
+                </div>
+
+            
+
+              </motion.div>
+
+              {/* Two service cards */}
+              <div className="grid grid-cols-1
+              gap-3 sm:grid-cols-2">
+
+                <div id="media">
+                  <ServiceCard
+                    icon={Newspaper}
+                    number="01"
+                    category="Media"
+                    title="Building Brand Visibility"
+                    description="Specialised publications and industry credibility that keep your brand visible and connected with the right audience."
+                    href="#media"
+                  />
+                </div>
+
+                <div id="events">
+                  <ServiceCard
+                    icon={CalendarDays}
+                    number="02"
+                    category="Events"
+                    title="Creating Business Connections"
+                    description="Networking, knowledge exchange and meaningful business engagement through industry-focused events."
+                    href="#events"
+                  />
+                </div>
+
+              </div>
+
+              {/* Our approach */}
+              <motion.div
+                variants={fadeUp}
+                className="mt-5 flex items-center
+                justify-between gap-3
+                border-t border-white/10 pt-4"
+              >
+
+                <div>
+
+                  <div className="flex items-center gap-2">
+
+                
+
+                    <p className="text-[10px]
+                    font-bold uppercase
+                    tracking-[0.18em] text-[#E50914]">
+                      Our Approach
+                    </p>
+
+                  </div>
+
+                  <p className="mt-1.5 text-[12px]
+                  font-semibold text-white">
+                    Connecting Industries.
+                    Creating Opportunities.
+                  </p>
+
+                </div>
+
+                <div className="flex h-9 w-9
+                shrink-0 items-center justify-center
+                rounded-full border border-[#E50914]/30
+                bg-[#E50914]/10 text-[#E50914]">
+
+                  <ArrowUpRight size={18} />
+
+                </div>
+
+              </motion.div>
+
+            </motion.div>
+
+          </div>
+
+          {/* ================= INDUSTRIES FOOTER ================= */}
+
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65 }}
+            className="relative z-10 mt-7
+            flex flex-wrap items-center
+            justify-between gap-4
+            border-t border-white/10 pt-5"
+          >
+
+            <div>
+
+         
+
+            </div>
+
+         
+
           </motion.div>
 
-          <motion.h2
-            variants={fadeInUp}
-            className="mt-4 text-center font-[Poppins] text-2xl font-semibold leading-[1.15] tracking-[-0.03em] text-[#111827] sm:whitespace-nowrap sm:text-left sm:text-3xl md:text-4xl lg:text-5xl"
-          >
-            Building Visibility.
-            <span className="block font-extrabold text-red-600 sm:inline">
-              {" "}
-              Creating Connections.
-            </span>
-          </motion.h2>
-
-          <motion.p
-            variants={fadeInUp}
-            className="mt-5 text-base text-gray-600 leading-7 max-w-2xl mx-auto"
-          >
-            We help industry businesses build visibility and business
-            relationships through two complementary channels: media, which
-            builds ongoing presence and credibility, and events, which create
-            direct, in-person business engagement.
-          </motion.p>
-
-          <motion.p
-            variants={fadeInUp}
-            className="mt-3 text-base text-gray-500 leading-7 max-w-2xl mx-auto"
-          >
-            Both are designed around the specific needs of the electrical,
-            renewable energy and construction industries.
-          </motion.p>
         </motion.div>
 
-        {/* ================= TWO CHANNELS ================= */}
-
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
-          className="mt-10 grid md:grid-cols-2 gap-6 max-w-5xl mx-auto"
-        >
-          {/* ================= MEDIA ================= */}
-
-          <div className="rounded-2xl border border-red-300 overflow-hidden">
-            <HoverCard
-              icon={<Newspaper size={22} className="text-red-600" />}
-              title="Media"
-              description="Build an ongoing presence through credible, specialised media platforms that keep your brand visible and connected with the right industry audience."
-            />
-          </div>
-
-          {/* ================= EVENTS ================= */}
-
-          <div className="rounded-2xl border border-red-300 overflow-hidden">
-            <HoverCard
-              icon={<Globe2 size={22} className="text-red-600" />}
-              title="Events"
-              description="Create direct, in-person business engagement through industry-focused events built for networking, knowledge exchange and meaningful business relationships."
-            />
-          </div>
-        </motion.div>
-
-        {/* ================= INDUSTRIES ================= */}
-
-        <motion.div
-          variants={fadeInUp}
-          className="mt-9 pt-6 border-t border-gray-100 max-w-5xl mx-auto"
-        >
-          <p className="text-[11px] uppercase tracking-[0.22em] text-gray-400 mb-4 text-center">
-            Industries We Serve
-          </p>
-
-          <div className="flex flex-wrap gap-2.5 justify-center">
-            {["Electrical", "Renewable Energy", "Construction"].map(
-              (industry, index) => (
-                <motion.span
-                  key={industry}
-                  variants={fadeInUp}
-                  custom={index}
-                  whileHover={{
-                    scale: 1.05,
-                  }}
-                  className="px-4 py-2 rounded-full border border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 hover:border-red-300 hover:bg-red-50 hover:text-red-600 transition-all duration-300 cursor-default"
-                >
-                  {industry}
-                </motion.span>
-              ),
-            )}
-          </div>
-        </motion.div>
       </div>
-    </motion.section>
+
+    </section>
+
   );
 }

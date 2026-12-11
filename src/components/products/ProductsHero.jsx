@@ -1,4 +1,4 @@
-import productBG from "../../assets/productBG7.png";
+import productBG from "../../assets/productBG8.png";
 
 export default function ProductsHero({ loaded, features }) {
   return (

@@ -8,10 +8,11 @@ export default function Events() {
   return (
     <main className="bg-white min-h-screen text-slate-900">
       <EventsHero />
+      
+      <MediaAdvertising />
 
       <EventPlatforms />
 
-      <MediaAdvertising />
 
       <Partnerships />
 

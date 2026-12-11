@@ -137,16 +137,7 @@ function Ecosystem() {
 
         {/* ================= DIAGRAM PANEL ================= */}
         <div className="relative mt-12 overflow-hidden rounded-[28px] bg-[#07152f] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-14 lg:mt-16 lg:px-14 lg:py-16">
-          {/* Dotted grid */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage:
-                "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)",
-              backgroundSize: "22px 22px",
-            }}
-          />
+      
       
           <motion.div
             variants={containerVariants}

@@ -10,6 +10,8 @@ import BusinessOpportunities from "../components/home/BusinessOpportunities";
 import WhyTresubMedia from "../components/home/WhyTresubMedia";
 // import WebsiteSlider from "../components/home/WebsiteSlider";
 
+import TresubShowcase from "../components/home/TresubShowcase";
+
 function Home() {
   return (
     <>
@@ -17,6 +19,7 @@ function Home() {
 
       {/* <WebsiteSlider /> */}
       <About />
+      <TresubShowcase />
 
       <Ecosystem />
 
